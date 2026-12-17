@@ -1,10 +1,11 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // 部署路径固定为 /docs/（必须以 / 开头和结尾）。站点由自建/本地静态服务器托管，
 // 不再发布到 GitHub Pages。
 const base = '/docs/'
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   lang: 'zh-CN',
   title: 'View DevKit',
   description: 'View DevKit：本地与容器开发环境，以及 Multica、OpenCode Agent 文档',
@@ -17,6 +18,12 @@ export default defineConfig({
     // head 里的 href 不会被 VitePress 自动加 base，这里手动拼
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}image/logo.svg` }],
   ],
+  vite: {
+    optimizeDeps: {
+      // 让 Vite 预构建 mermaid，避免开发模式下直接加载其内部 CJS 依赖（dayjs、fastdom 等）
+      include: ['mermaid'],
+    },
+  },
   markdown: {
     lineNumbers: true,
     image: { lazyLoad: true },
@@ -72,6 +79,12 @@ export default defineConfig({
             { text: 'Agent 小队 <span class="sidebar-badge">测试</span>', link: '/guide/squads' },
           ],
         },
+        {
+          text: '工作区使用手册',
+          items: [
+            { text: 'RT Workspace', link: '/guide/rt-workspace-usage-manual' },
+          ],
+        },
       ],
     },
 
@@ -101,4 +114,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

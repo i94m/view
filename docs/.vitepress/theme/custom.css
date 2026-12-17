@@ -502,3 +502,22 @@
     background-color: var(--vp-badge-warning-bg);
     vertical-align: 1px;
 }
+
+/**
+ * 文档中的绿色高亮提示块（如「最省心的用法」）。
+ * -------------------------------------------------------------------------- */
+.manual-highlight {
+    margin: 16px 0 24px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--vp-c-green-2);
+    border-radius: 8px;
+    background: var(--vp-c-green-soft);
+}
+
+.manual-highlight p {
+    margin: 0;
+}
+
+.manual-highlight p + p {
+    margin-top: 6px;
+}

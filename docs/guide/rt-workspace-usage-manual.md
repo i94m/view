@@ -1,8 +1,11 @@
 # RT Workspace 使用手册
 
+<div class="manual-highlight">
+  <p><strong>最省心的用法：全程只需 @ View Manager</strong></p>
+  <p>不用找人、不用拆任务、不用写模板——一句话交给 View Manager，后续全自动推进，你只需在 3 个人工节点确认。</p>
+</div>
+
 > 更新日期：2026-12-16
->
-> 有新任务，直接 **@ View Manager**。总管会自动判断任务类型并分派给对应小队，除 3 个人工节点外全程自动推进。
 
 ## 一、快速开始
 
@@ -79,10 +82,16 @@ flowchart TD
   L --> N[归档 + 知识沉淀]
 ```
 
-1. 用户提需求，Manager 判断意图并分派。
-2. 小队自动协作：openspec 专员写文档、Developer 写代码、QA 测试、Reviewer 审查。
-3. 仅 3 个人工节点需要人工介入。
-4. 验收通过后归档，并沉淀知识。
+**流程说明：**
+
+| 阶段 | 负责者 | 说明 |
+| --- | --- | --- |
+| 1. 提交需求 | 用户 | @ View Manager，一句话描述任务 |
+| 2. 意图判断 | View Manager | 简单问题直接回答；调研 / 杂项进入 Support Squad；开发任务按类型分派 |
+| 3. 方案与拆解 | OpenSpec / 对应小队 | CR 走 openspec 六阶段；Bug / Refactor / Support 按各自流程推进 |
+| 4. 开发与验证 | Developer / QA / Reviewer | 实现功能或修复缺陷，完成测试与独立审查 |
+| 5. 人工节点 | 用户 / 相关负责人 | 仅在 MR/PR、数据库删除、最终验收时介入 |
+| 6. 收尾 | 小队自动完成 | 归档、预览站清理、Git 记录同步、知识沉淀 |
 
 **你只需关注 3 件事：**
 
@@ -155,7 +164,18 @@ commit + push 后，提交记录自动同步到 issue 描述，并按仓库分�
 | `get-itcm-info` | ITCM 信息查询 |
 | `bind-project-resource` | 绑定项目资源路径 |
 
-## 六、约定与红线
+## 六、MCP 清单
+
+| MCP | 用途 |
+| --- | --- |
+| `playwright` | 浏览器自动化，用于页面访问、UI 测试、元素操作与截图 |
+| `local_db_hk` | 只读查询香港库 `tkhk` 的 MySQL 数据，支持查看库表结构和只读查询 |
+| `local_db_china` | 只读查询中国库 `tkchina` 的 MySQL 数据，支持查看库表结构和只读查询 |
+| `local_db_global` | 只读查询全球库 `tkglobal` 的 MySQL 数据，支持查看库表结构和只读查询 |
+| `agentmemory` | 项目记忆，用于保存和检索历史决策、结论、根因与经验 |
+| `itcm_server` | 查询 ITCM 工单/需求信息，并下载 ITCM 附件 |
+
+## 七、约定与红线
 
 - **密码红线**：验收评论不得输出密码（即使是测试账号）。
 - **提交语义**：用户说「提交」= commit + push。

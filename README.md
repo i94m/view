@@ -2,7 +2,7 @@
 
 TKE VIEW 的容器化开发 / AI 运行环境。`ghcr.io/i94m/view:php8.4` 提供 PHP 8.4 + nginx 的本地预览站点
 （仓库零改动，`/opt/preview` 自动生成）；`ghcr.io/i94m/view:php8.4-multica` 在其上内置 Node.js 24、
-multica CLI、opencode、openspec、uv（Python）与 MySQL MCP，用于在本地/服务器上运行 multica daemon
+multica CLI、opencode、openspec、uv（Python），用于在本地/服务器上运行 multica daemon
 托管的 agent 任务。agent 常用工具（`python3`、`jq`、`ripgrep`、`tini` 等）已一并装好。
 
 ## 架构
@@ -16,7 +16,7 @@ docker compose (bridge 网络，默认子网 172.16.10.0/24)
     ├── opencode v2  (配置由使用者自行创建，见 docs/guide/opencode.md)
     ├── git + git-lfs (filter.lfs.* 已在镜像内配好)
     ├── uv / uvx (Python 包管理)
-    └── MCP: Playwright / MySQL (均在 opencode.json 中定义)
+    └── MCP: 按需在 opencode.json 中定义
 ```
 
 容器内项目统一放在 `/opt` 下（`tk`、`ai_asset`、`air_platform`、`db_change_scripts`、
@@ -42,7 +42,7 @@ docker compose (bridge 网络，默认子网 172.16.10.0/24)
 │   │   ├── Dockerfile             #   debian13 + nginx + php8.4 + pdflib
 │   │   └── src/                   #   php.ini / nginx / xdebug / site-init.sh / preview/ / pdflib .so
 │   ├── runtime/                   # 运行镜像 → ghcr.io/i94m/view:php8.4-multica
-│   │   ├── Dockerfile            #   base + Node24 + git-lfs + multica/opencode/openspec + MySQL MCP
+│   │   ├── Dockerfile            #   base + Node24 + git-lfs + multica/opencode/openspec
 │   │   └── entrypoint-multica.sh #   容器入口：配置 git 凭据 + 自启动 multica daemon
 │   └── build.sh                   # 本地构建脚本（默认按本机架构 --load，不 push）
 ├── .github/workflows/package.yml  # CI：多架构构建并推送 GHCR
@@ -81,7 +81,7 @@ pnpm preview    # 预览构建产物
 - 已构建/可拉取的 `ghcr.io/i94m/view:php8.4-multica` 镜像（私有包需先 `docker login ghcr.io`）
 - 可访问 TKE 内网 Git、模型 API、multica server、MySQL
 
-> 镜像已内置 **multica 与 opencode v2**（及 openspec、uv、MySQL MCP、python3/jq/ripgrep/tini），无需在宿主机或容器内另行安装。
+> 镜像已内置 **multica 与 opencode v2**（及 openspec、uv、python3/jq/ripgrep/tini），无需在宿主机或容器内另行安装。
 
 ## 快速开始
 
@@ -283,7 +283,7 @@ docker login ghcr.io          # 用 GitHub PAT（勾 read:packages）
 ### 关键构建参数
 
 `docker/runtime/Dockerfile` 的 `ARG`（均可 `--build-arg` 覆盖）：`NODE_VERSION`、`MULTICA_VERSION`、
-`OPENCODE_VERSION`、`MYSQL_MCP_VERSION`、`OPENSPEC_VERSION`、`BASE_IMAGE`。
+`OPENCODE_VERSION`、`OPENSPEC_VERSION`、`BASE_IMAGE`。
 所有版本均固定，构建可复现。
 
 ## 注意事项

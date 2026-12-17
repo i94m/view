@@ -23,7 +23,7 @@ AGENTMEMORY_SECRET=在这里填入生成的随机值
 ```yaml
 services:
   agentmemory:
-    image: ghumarerohit/agentmemory:0.9.32
+    image: ghumarerohit/agentmemory:0.9.37
     environment:
       AGENTMEMORY_SECRET: ${AGENTMEMORY_SECRET:?请先设置密钥}
     volumes:

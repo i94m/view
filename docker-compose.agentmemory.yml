@@ -4,7 +4,7 @@ name: view-agentmemory
 
 services:
   agentmemory:
-    image: ghumarerohit/agentmemory:0.9.32
+    image: ghumarerohit/agentmemory:0.9.37
     environment:
       AGENTMEMORY_SECRET: ${AGENTMEMORY_SECRET:?请先在 .env 中设置 AGENTMEMORY_SECRET}
     volumes:

@@ -1,7 +1,7 @@
 # 基础镜像由本仓库的 docker/base/ 构建（见 .github/workflows/package.yml），
 # 默认取 CI 推送的 tag；本地可用 --build-arg BASE_IMAGE=... 覆盖。
 ARG BASE_IMAGE=ghcr.io/i94m/view:php8.4
-ARG AGENTMEMORY_MCP_VERSION=0.9.32
+ARG AGENTMEMORY_MCP_VERSION=0.9.37
 FROM ghumarerohit/agentmemory:${AGENTMEMORY_MCP_VERSION} AS agentmemory
 FROM ${BASE_IMAGE}
 
@@ -9,7 +9,7 @@ FROM ${BASE_IMAGE}
 USER root
 
 LABEL author="rt.wadewang" \
-      description="View php8.4 (debian-13) with Node.js 24 + multica / opencode / openspec / uv / Python / MySQL MCP."
+      description="View php8.4 (debian-13) with Node.js 24 + multica / opencode / openspec / uv / Python."
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG TARGETARCH
@@ -18,10 +18,9 @@ ARG TARGETARCH
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_LINK_MODE=copy
 
-ARG NODE_VERSION=24.21.0
-ARG MULTICA_VERSION=0.14.1
-ARG OPENCODE_VERSION=2.4.5
-ARG MYSQL_MCP_VERSION=2.0.9
+ARG NODE_VERSION=24.24.0
+ARG MULTICA_VERSION=0.16.1
+ARG OPENCODE_VERSION=2.5.1
 ARG OPENSPEC_VERSION=1.16.0
 
 # 1) apt packages + git-lfs.
@@ -89,9 +88,7 @@ RUN set -eux; \
 #    TypeScript declarations (~16MB) — none are used when running the CLIs.
 RUN --mount=type=cache,target=/root/.npm \
     npm install -g \
-        "@fission-ai/openspec@${OPENSPEC_VERSION}" \
-        "@benborla29/mcp-server-mysql@${MYSQL_MCP_VERSION}" && \
-    rm -f /usr/local/lib/node_modules/@benborla29/mcp-server-mysql/assets/*.gif && \
+        "@fission-ai/openspec@${OPENSPEC_VERSION}" && \
     find /usr/local/lib/node_modules -type f \
         \( -name '*.map' -o -name '*.md' -o -name '*.d.ts' \) -delete
 

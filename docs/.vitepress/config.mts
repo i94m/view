@@ -103,6 +103,12 @@ export default withMermaid(defineConfig({
             { text: 'RT Workspace', link: '/guide/rt-workspace-usage-manual' },
           ],
         },
+        {
+          text: '开发规范',
+          items: [
+            { text: 'AIR Platform Git 指南', link: '/guide/air-platform-git-guide' },
+          ],
+        },
       ],
     },
 

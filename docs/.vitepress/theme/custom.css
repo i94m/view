@@ -669,7 +669,7 @@ body {
 .VPSidebar {
     --sidebar-hover-bg: rgba(255, 255, 255, 0.68);
     --sidebar-active-bg: rgba(20, 184, 166, 0.08);
-    --sidebar-active-shadow: inset 2px 0 0 color-mix(in srgb, var(--vp-c-brand-2) 60%, transparent);
+    --sidebar-active-line: color-mix(in srgb, var(--vp-c-brand-2) 60%, transparent);
 
     background:
         radial-gradient(260px 220px at 0% 0%, rgba(20, 184, 166, 0.12), transparent 70%),
@@ -680,7 +680,7 @@ body {
 .dark .VPSidebar {
     --sidebar-hover-bg: rgba(45, 212, 191, 0.08);
     --sidebar-active-bg: rgba(45, 212, 191, 0.10);
-    --sidebar-active-shadow: inset 2px 0 0 color-mix(in srgb, var(--vp-c-brand-2) 55%, transparent);
+    --sidebar-active-line: color-mix(in srgb, var(--vp-c-brand-2) 55%, transparent);
 
     background:
         radial-gradient(260px 220px at 0% 0%, rgba(45, 212, 191, 0.10), transparent 70%),
@@ -749,8 +749,20 @@ body {
 }
 
 .VPSidebarItem.is-active > .item > .link {
+    position: relative;
     background: var(--sidebar-active-bg);
-    box-shadow: var(--sidebar-active-shadow);
+    box-shadow: none;
+}
+
+.VPSidebarItem.is-active > .item > .link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    border-radius: 0;
+    background: var(--sidebar-active-line);
 }
 
 .VPSidebarItem.is-active > .item .text {
@@ -935,7 +947,7 @@ body {
     padding: 14px 18px;
     border: 1px solid transparent;
     border-left-width: 3px;
-    border-radius: 12px;
+    border-radius: 0 12px 12px 0;
 }
 
 .vp-doc .custom-block.info {
@@ -975,7 +987,7 @@ body {
     padding: 18px 22px;
     border: 1px solid rgba(16, 185, 129, 0.16);
     border-left: 4px solid var(--vp-c-brand-2);
-    border-radius: 16px;
+    border-radius: 0 16px 16px 0;
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(163, 230, 53, 0.05) 55%, rgba(251, 146, 60, 0.03));
 }
 

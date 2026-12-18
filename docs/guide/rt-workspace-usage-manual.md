@@ -159,8 +159,8 @@ proposal / specs / design / tasks / FS / TC / TS / SQL 等 openspec 文件会自
 | --- | --- |
 | `ai-asset-git-conventions` | AI Asset / OpenSpec 仓库 git 规范 |
 | `view-git-conventions` | View 仓库 git 规范 |
-| `air-git-workflow` | AIR 仓库 git 操作规范 |
-| `view-ui-design` | UI 设计规范（主题色、克制） |
+| `air-git-conventions` | AIR 仓库 git 规范 |
+| `view-ui-design` | UI 设计规范（主题色、风格统一） |
 | `playwright-testcase-authoring` | Playwright 测试脚本编写 |
 | `autotest-phpunit` | PHPUnit 自动化测试 |
 | `behat-to-playwright` | Behat 转 Playwright 测试 |
@@ -182,10 +182,3 @@ proposal / specs / design / tasks / FS / TC / TS / SQL 等 openspec 文件会自
 | `local_db_global` | 只读查询全球库 `tkglobal` 的 MySQL 数据，支持查看库表结构和只读查询 |
 | `agentmemory` | 项目记忆，用于保存和检索历史决策、结论、根因与经验 |
 | `itcm_server` | 查询 ITCM 工单/需求信息，并下载 ITCM 附件 |
-
-## 七、约定与红线
-
-- **密码红线**：验收评论不得输出密码（即使是测试账号）。
-- **提交语义**：用户说「提交」= commit + push。
-- **@ 兜底**：找不到对应的人（先查 ITCM 映射文档）时，@ issue 创建人。
-- **人工 3 节点**：只有 MR/PR、数据库删除、最终验收需要人。

@@ -37,7 +37,6 @@ export default withMermaid(defineConfig({
   },
   themeConfig: {
     logo: { light: '/image/logo.svg', dark: '/image/logo.svg' },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/i94m/view' }],
 
     nav: [
       { text: 'View 开发环境', link: '/view/', activeMatch: '/view/' },

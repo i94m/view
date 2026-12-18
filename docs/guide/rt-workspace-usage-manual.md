@@ -5,8 +5,6 @@
   <p>不用找人、不用拆任务、不用写模板——一句话交给 View Manager，后续全自动推进，你只需在 3 个人工节点确认。</p>
 </div>
 
-> 更新日期：2026-12-16
-
 ## 一、快速开始
 
 1. **提需求**：@ View Manager，一句话描述任务。
@@ -137,16 +135,25 @@ commit + push 后，提交记录自动同步到 issue 描述，并按仓库分�
 
 :::
 
-### 其他能力
+### 知识沉淀
 
-- **知识沉淀**：任务完成后，业务点 / 逻辑自动整理到 Multica docs，按模块分类；找不到模块时参照代码仓库映射，但绝不写入代码仓库，并通知用户文档地址。
-- **openspec 附件预览**：proposal / specs / design / tasks / FS / TC / TS / SQL 等文件都会上传为 issue 附件，可直接预览。
-- **预览站管理**：`view-wt up` 建站，验收通过后 `view-wt down` 清理。
-- **监控告警**：每天扫描 blocked / in_review 且卡住超过 24 小时的 issue，自动 @ 对应的人。
+任务完成后，业务点 / 逻辑会自动整理到 Multica docs，并按模块分类。找不到对应模块时，会参照代码仓库的模块映射，但不会写入代码仓库；更新后会通知用户并附上文档地址。
 
-## 五、知识库与技能
+示例：修复订单模块 bug 后，将「订单保存的触发条件」补充到 `Service Sales` 模块文档中。
 
-**知识库（Multica Docs）**：位于 Multica 工作区文档（`multica doc`），不在代码仓库；按模块分文件夹，如 `Service Sales`、`Sivi Bot`。
+### openspec 附件预览
+
+proposal / specs / design / tasks / FS / TC / TS / SQL 等 openspec 文件会自动上传为 issue 附件，可直接在线预览。
+
+### 预览站管理
+
+使用 `view-wt up` 创建预览站，验收通过后执行 `view-wt down` 清理，避免站点堆积。
+
+### 监控告警
+
+每天扫描处于 blocked / in_review 且卡住超过 24 小时的 issue，自动 @ 对应的人跟进。
+
+## 五、技能
 
 | 技能 | 用途 |
 | --- | --- |
@@ -163,6 +170,7 @@ commit + push 后，提交记录自动同步到 issue 描述，并按仓库分�
 | `view-site-testing` | 站点浏览器测试 |
 | `get-itcm-info` | ITCM 信息查询 |
 | `bind-project-resource` | 绑定项目资源路径 |
+| `baseline-change-replay` | 把多次改动整理成一个干净版本。使用示例：把这 5 个版本合并成一个最终版本。 |
 
 ## 六、MCP 清单
 

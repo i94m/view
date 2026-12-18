@@ -719,6 +719,13 @@ body {
     color: var(--vp-c-brand-2);
 }
 
+@media (min-width: 960px) {
+    /* 首页没有左侧边栏，通过固定标题区宽度让搜索框与文档页对齐 */
+    .VPNavBar.home .container > .title {
+        width: calc(var(--vp-sidebar-width) - 32px);
+    }
+}
+
 @media (min-width: 1280px) {
     .VPNavBar.has-sidebar .menu + .appearance::before {
         display: none;

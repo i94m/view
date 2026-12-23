@@ -25,14 +25,14 @@ import BotAvatar from './BotAvatar.vue'
           <svg viewBox="0 0 240 56" fill="none" preserveAspectRatio="none">
             <defs>
               <linearGradient id="devkit-line" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#14b8a6" />
-                <stop offset="55%" stop-color="#22d3ee" />
-                <stop offset="100%" stop-color="#a3e635" />
+                <stop offset="0%" stop-color="#2f4bff" />
+                <stop offset="55%" stop-color="#2c8fe0" />
+                <stop offset="100%" stop-color="#d9f25f" />
               </linearGradient>
               <linearGradient id="devkit-area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.26" />
-                <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+                <stop offset="0%" stop-color="#2f4bff" stop-opacity="0.2" />
+                <stop offset="60%" stop-color="#2c8fe0" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#2c8fe0" stop-opacity="0" />
               </linearGradient>
             </defs>
             <path d="M0 38 C4 37.3 16.7 34.3 24 34 C31.3 33.7 37.3 37.3 44 36 C50.7 34.7 57.3 27 64 26 C70.7 25 77.3 30.8 84 30 C90.7 29.2 97.3 21.8 104 21 C110.7 20.2 117.3 25.8 124 25 C130.7 24.2 137.3 16.8 144 16 C150.7 15.2 157.3 20.8 164 20 C170.7 19.2 177.3 11.8 184 11 C190.7 10.2 197.3 15.8 204 15 C210.7 14.2 218 7 224 6 C230 5 237.3 8.5 240 9 V56 H0 Z" fill="url(#devkit-area)" />
@@ -138,13 +138,13 @@ import BotAvatar from './BotAvatar.vue'
   background: conic-gradient(
     from 210deg,
     transparent 0deg,
-    rgba(20, 184, 166, 0.65) 70deg,
+    rgba(47, 75, 255, 0.42) 70deg,
     transparent 140deg,
-    rgba(251, 146, 60, 0.5) 210deg,
-    rgba(163, 230, 53, 0.55) 260deg,
+    rgba(44, 143, 224, 0.38) 210deg,
+    rgba(217, 242, 95, 0.4) 260deg,
     transparent 320deg
   );
-  filter: blur(24px);
+  filter: blur(28px);
   mask-image: radial-gradient(closest-side, transparent 58%, #000 70%, #000 88%, transparent 98%);
   -webkit-mask-image: radial-gradient(closest-side, transparent 58%, #000 70%, #000 88%, transparent 98%);
   animation: devkit-aurora-spin 28s linear infinite;
@@ -157,14 +157,14 @@ import BotAvatar from './BotAvatar.vue'
   background: conic-gradient(
     from 30deg,
     transparent 0deg,
-    rgba(45, 212, 191, 0.6) 80deg,
+    rgba(14, 158, 138, 0.4) 80deg,
     transparent 160deg,
-    rgba(251, 191, 36, 0.45) 240deg,
+    rgba(134, 153, 255, 0.36) 240deg,
     transparent 320deg
   );
   animation-duration: 38s;
   animation-direction: reverse;
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .devkit-glow {
@@ -172,10 +172,10 @@ import BotAvatar from './BotAvatar.vue'
   inset: 24px -18px;
   border-radius: 48px;
   background:
-    radial-gradient(52% 52% at 18% 14%, rgba(20, 184, 166, 0.24), transparent 72%),
-    radial-gradient(46% 46% at 86% 84%, rgba(251, 146, 60, 0.18), transparent 72%),
-    radial-gradient(42% 42% at 82% 12%, rgba(163, 230, 53, 0.16), transparent 70%);
-  filter: blur(28px);
+    radial-gradient(52% 52% at 18% 14%, rgba(47, 75, 255, 0.16), transparent 72%),
+    radial-gradient(46% 46% at 86% 84%, rgba(44, 143, 224, 0.12), transparent 72%),
+    radial-gradient(42% 42% at 82% 12%, rgba(217, 242, 95, 0.12), transparent 70%);
+  filter: blur(30px);
   pointer-events: none;
 }
 
@@ -183,60 +183,37 @@ import BotAvatar from './BotAvatar.vue'
   position: relative;
   z-index: 1;
   width: min(390px, 100%);
-  padding: 2px;
-  border-radius: 28px;
+  padding: 0;
+  border-radius: 22px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--vp-c-brand-2) 16%, transparent);
+  background: transparent;
   transform: rotate(-1.5deg);
+  box-shadow: var(--atlas-shadow-float);
 }
 
 .devkit-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  pointer-events: none;
+  display: none;
 }
 
 .devkit-border-spin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 220deg,
-    rgba(20, 184, 166, 0.18) 255deg,
-    rgba(20, 184, 166, 0.72) 310deg,
-    rgba(163, 230, 53, 0.95) 336deg,
-    #ecfccb 350deg,
-    transparent 360deg
-  );
-  animation: devkit-border-spin 7s linear infinite;
-  pointer-events: none;
+  display: none;
 }
 
 .devkit-card {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  padding: 24px 24px 22px;
-  border-radius: 26px;
+  padding: 22px 22px 20px;
+  border-radius: 22px;
   background:
-    radial-gradient(120% 110% at 0% 0%, rgba(20, 184, 166, 0.12), transparent 56%),
-    radial-gradient(110% 100% at 100% 100%, rgba(251, 146, 60, 0.08), transparent 56%),
-    var(--vp-c-bg-elv);
-  backdrop-filter: blur(18px);
+    radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--atlas-cobalt) 7%, transparent), transparent 56%),
+    var(--atlas-surface);
 }
 
 :global(.dark) .devkit-card {
   background:
-    radial-gradient(120% 110% at 0% 0%, rgba(45, 212, 191, 0.13), transparent 56%),
-    radial-gradient(110% 100% at 100% 100%, rgba(251, 146, 60, 0.07), transparent 56%),
-    var(--vp-c-bg-elv);
+    radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--atlas-cobalt) 12%, transparent), transparent 56%),
+    var(--atlas-surface);
 }
 
 .devkit-head {
@@ -248,28 +225,34 @@ import BotAvatar from './BotAvatar.vue'
 
 .devkit-eyebrow {
   margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--vp-c-text-3);
+  font-family: var(--atlas-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--atlas-ink-faint);
 }
 
 .devkit-title {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 16px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--atlas-ink);
 }
 
 .devkit-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--atlas-line);
   border-radius: 999px;
-  background: rgba(20, 184, 166, 0.10);
-  color: var(--vp-c-brand-1);
-  font-size: 11px;
-  font-weight: 600;
+  background: var(--atlas-positive-bg);
+  color: var(--atlas-positive);
+  font-size: 10px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -281,7 +264,7 @@ import BotAvatar from './BotAvatar.vue'
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
 }
 
 .devkit-trend {
@@ -305,9 +288,9 @@ import BotAvatar from './BotAvatar.vue'
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  color: var(--vp-c-brand-2);
-  background: var(--vp-c-bg-elv);
-  box-shadow: 0 0 0 2px var(--vp-c-bg-elv);
+  color: var(--atlas-cobalt);
+  background: var(--atlas-surface);
+  box-shadow: 0 0 0 2px var(--atlas-surface);
 }
 
 .devkit-dot i {
@@ -321,8 +304,10 @@ import BotAvatar from './BotAvatar.vue'
   align-items: center;
   justify-content: space-between;
   margin-top: 6px;
-  font-size: 11px;
-  color: var(--vp-c-text-3);
+  font-family: var(--atlas-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--atlas-ink-faint);
 }
 
 .devkit-stats {
@@ -330,43 +315,43 @@ import BotAvatar from './BotAvatar.vue'
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--atlas-line-soft);
 }
 
 .devkit-stats p {
   margin: 0;
-  font-size: 11px;
-  color: var(--vp-c-text-3);
+  font-family: var(--atlas-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--atlas-ink-faint);
 }
 
 .devkit-stats strong {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
 
 .devkit-stats .gradient {
-  background: linear-gradient(120deg, var(--vp-c-brand-1), #0ea5e9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--atlas-cobalt-700);
 }
 
 .devkit-stats .coral {
-  color: #ea580c;
-}
-
-:global(.dark) .devkit-stats .coral {
-  color: #fdba74;
+  color: var(--atlas-ink);
 }
 
 .devkit-rows {
   display: grid;
   gap: 9px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--atlas-line-soft);
 }
 
 .devkit-rows > div {
@@ -378,7 +363,7 @@ import BotAvatar from './BotAvatar.vue'
 }
 
 .devkit-rows > div > span:first-child {
-  color: var(--vp-c-text-3);
+  color: var(--atlas-ink-muted);
 }
 
 .devkit-rows .ok,
@@ -386,19 +371,15 @@ import BotAvatar from './BotAvatar.vue'
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .devkit-rows .ok {
-  color: var(--vp-c-brand-1);
+  color: var(--atlas-positive);
 }
 
 .devkit-rows .coral-text {
-  color: #ea580c;
-}
-
-:global(.dark) .devkit-rows .coral-text {
-  color: #fdba74;
+  color: var(--atlas-sky);
 }
 
 .devkit-chip {
@@ -408,39 +389,37 @@ import BotAvatar from './BotAvatar.vue'
   align-items: center;
   gap: 7px;
   padding: 7px 11px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 18%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 82%, transparent);
-  color: var(--vp-c-text-2);
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--atlas-surface) 94%, transparent);
+  color: var(--atlas-ink-muted);
   font-size: 11px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--atlas-shadow-float);
   backdrop-filter: blur(14px);
 }
 
 .devkit-chip strong {
-  color: var(--vp-c-text-1);
+  color: var(--atlas-ink);
   font-weight: 700;
 }
 
 .devkit-chip--top {
   top: -4px;
   right: 8px;
+  font-family: var(--atlas-mono);
+  font-size: 10px;
   animation: devkit-float 6s ease-in-out infinite;
 }
 
 .devkit-chip--bottom {
   right: 12px;
   bottom: 20px;
-  color: var(--vp-c-brand-1);
+  color: var(--atlas-cobalt-700);
   animation: devkit-float 7s ease-in-out infinite reverse;
 }
 
 .devkit-chip--bottom span {
-  color: var(--vp-c-text-2);
-}
-
-:global(.dark) .devkit-chip {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: var(--atlas-ink-muted);
 }
 
 .devkit-orbit {
@@ -450,7 +429,7 @@ import BotAvatar from './BotAvatar.vue'
   width: 500px;
   height: 500px;
   margin: -250px 0 0 -250px;
-  border: 1px dashed rgba(20, 184, 166, 0.20);
+  border: 1px dashed color-mix(in srgb, var(--atlas-cobalt) 24%, transparent);
   border-radius: 50%;
   animation: devkit-orbit-spin 52s linear infinite;
   pointer-events: none;
@@ -464,15 +443,15 @@ import BotAvatar from './BotAvatar.vue'
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #14b8a6;
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.8);
+  background: var(--atlas-cobalt);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--atlas-cobalt) 70%, transparent);
 }
 
 .devkit-orbit--inner {
   width: 430px;
   height: 430px;
   margin: -215px 0 0 -215px;
-  border-color: rgba(163, 230, 53, 0.18);
+  border-color: color-mix(in srgb, var(--atlas-lime) 35%, transparent);
   animation-duration: 38s;
   animation-direction: reverse;
 }
@@ -481,8 +460,8 @@ import BotAvatar from './BotAvatar.vue'
   left: auto;
   right: 62px;
   top: 12%;
-  background: #a3e635;
-  box-shadow: 0 0 12px rgba(163, 230, 53, 0.8);
+  background: var(--atlas-lime);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--atlas-lime) 70%, transparent);
 }
 
 .devkit-team {
@@ -491,9 +470,9 @@ import BotAvatar from './BotAvatar.vue'
   gap: 10px;
   margin-top: 14px;
   padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 14%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--vp-c-brand-2) 5%, var(--vp-c-bg-elv));
+  border: 0;
+  border-radius: 12px;
+  background: var(--atlas-paper);
 }
 
 .devkit-team-avatars {
@@ -509,7 +488,7 @@ import BotAvatar from './BotAvatar.vue'
 
 .devkit-team-avatars .bot-avatar {
   box-shadow:
-    0 0 0 2px var(--vp-c-bg-elv),
+    0 0 0 2px var(--atlas-paper),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -520,11 +499,12 @@ import BotAvatar from './BotAvatar.vue'
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 9px;
+  background: var(--atlas-cobalt-50);
+  color: var(--atlas-cobalt-700);
+  font-family: var(--atlas-mono);
+  font-size: 8px;
   font-weight: 700;
-  box-shadow: 0 0 0 2px var(--vp-c-bg-elv);
+  box-shadow: 0 0 0 2px var(--atlas-paper);
 }
 
 .devkit-team-info {
@@ -535,14 +515,14 @@ import BotAvatar from './BotAvatar.vue'
 .devkit-team-info p {
   margin: 0;
   font-size: 10px;
-  color: var(--vp-c-text-3);
+  color: var(--atlas-ink-faint);
 }
 
 .devkit-team-info strong {
   display: block;
   margin-top: 1px;
   font-size: 12px;
-  color: var(--vp-c-text-1);
+  color: var(--atlas-ink);
 }
 
 .devkit-team-live {
@@ -550,12 +530,14 @@ import BotAvatar from './BotAvatar.vue'
   align-items: center;
   gap: 4px;
   padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(34, 197, 94, 0.10);
-  color: #16a34a;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  border: 1px solid var(--atlas-line);
+  border-radius: 6px;
+  background: var(--atlas-positive-bg);
+  color: var(--atlas-positive);
+  font-family: var(--atlas-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .devkit-team-live i {
@@ -573,10 +555,10 @@ import BotAvatar from './BotAvatar.vue'
   align-items: center;
   gap: 7px;
   padding: 7px 9px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 18%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 86%, transparent);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--atlas-surface) 94%, transparent);
+  box-shadow: var(--atlas-shadow-float);
   backdrop-filter: blur(14px);
   white-space: nowrap;
   animation: devkit-float 7s ease-in-out infinite;
@@ -590,21 +572,21 @@ import BotAvatar from './BotAvatar.vue'
 
 .devkit-agent-text strong {
   font-size: 10px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
+  font-weight: 750;
+  color: var(--atlas-ink);
 }
 
 .devkit-agent-text small {
   font-size: 9px;
-  color: var(--vp-c-text-3);
+  color: var(--atlas-ink-faint);
 }
 
 .devkit-live {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+  background: var(--atlas-status-online);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--atlas-status-online) 16%, transparent);
 }
 
 .devkit-agent--manager {
@@ -635,11 +617,6 @@ import BotAvatar from './BotAvatar.vue'
   right: -14px;
   bottom: -14px;
   animation-delay: -5s;
-}
-
-:global(.dark) .devkit-agent,
-:global(.dark) .devkit-chip {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 @keyframes devkit-orbit-spin {

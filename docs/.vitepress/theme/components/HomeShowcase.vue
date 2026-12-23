@@ -194,26 +194,27 @@ const flow = [
 .hs-eyebrow {
   display: inline-block;
   margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--atlas-mono);
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--vp-c-brand-2);
+  color: var(--atlas-cobalt-700);
 }
 
 .hs-heading h2 {
   margin: 0;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--vp-c-text-1);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: var(--atlas-ink);
 }
 
 .hs-heading p {
   margin: 7px 0 0;
-  font-size: 14px;
-  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+  color: var(--atlas-ink-muted);
 }
 
 .hs-quick-grid {
@@ -228,20 +229,19 @@ const flow = [
   gap: 12px;
   min-width: 0;
   padding: 15px 16px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background: var(--vp-c-bg-elv);
+  border: 0;
+  border-radius: 16px;
+  background: var(--atlas-surface);
+  box-shadow: var(--atlas-shadow-panel);
   color: inherit;
   text-decoration: none;
   transition:
     transform 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .hs-quick-card:hover {
-  border-color: color-mix(in srgb, var(--vp-c-brand-2) 45%, transparent);
-  background: color-mix(in srgb, var(--vp-c-brand-soft) 35%, var(--vp-c-bg-elv));
+  box-shadow: var(--atlas-shadow-float);
   transform: translateY(-2px);
 }
 
@@ -252,7 +252,8 @@ const flow = [
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: var(--hs-tone-bg);
   color: var(--hs-tone-fg);
 }
@@ -265,7 +266,7 @@ const flow = [
 .hs-icon--lg {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: 11px;
   margin-bottom: 14px;
 }
 
@@ -275,48 +276,32 @@ const flow = [
 }
 
 .hs-tone--teal {
-  --hs-tone-bg: rgba(20, 184, 166, 0.11);
-  --hs-tone-fg: #0f766e;
+  --hs-tone-bg: var(--atlas-teal-50);
+  --hs-tone-fg: var(--atlas-teal);
 }
 
 .hs-tone--sky {
-  --hs-tone-bg: rgba(14, 165, 233, 0.11);
-  --hs-tone-fg: #0284c7;
+  --hs-tone-bg: var(--atlas-sky-50);
+  --hs-tone-fg: var(--atlas-sky);
 }
 
 .hs-tone--lime {
-  --hs-tone-bg: rgba(132, 204, 22, 0.13);
-  --hs-tone-fg: #4d7c0f;
+  --hs-tone-bg: color-mix(in srgb, var(--atlas-lime) 34%, var(--atlas-surface));
+  --hs-tone-fg: #5e6e16;
 }
 
 .hs-tone--coral {
-  --hs-tone-bg: rgba(251, 146, 60, 0.13);
-  --hs-tone-fg: #ea580c;
+  --hs-tone-bg: var(--atlas-amber-50);
+  --hs-tone-fg: var(--atlas-orange);
 }
 
 .hs-tone--violet {
-  --hs-tone-bg: rgba(167, 139, 250, 0.14);
-  --hs-tone-fg: #7c3aed;
-}
-
-:global(.dark) .hs-tone--teal {
-  --hs-tone-fg: #5eead4;
-}
-
-:global(.dark) .hs-tone--sky {
-  --hs-tone-fg: #7dd3fc;
+  --hs-tone-bg: var(--atlas-violet-50);
+  --hs-tone-fg: var(--atlas-violet);
 }
 
 :global(.dark) .hs-tone--lime {
-  --hs-tone-fg: #bef264;
-}
-
-:global(.dark) .hs-tone--coral {
-  --hs-tone-fg: #fdba74;
-}
-
-:global(.dark) .hs-tone--violet {
-  --hs-tone-fg: #c4b5fd;
+  --hs-tone-fg: var(--atlas-lime);
 }
 
 .hs-quick-text {
@@ -329,8 +314,9 @@ const flow = [
 .hs-quick-text strong {
   overflow: hidden;
   font-size: 13.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--atlas-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -339,20 +325,21 @@ const flow = [
   overflow: hidden;
   margin-top: 3px;
   font-size: 11.5px;
-  color: var(--vp-c-text-3);
+  color: var(--atlas-ink-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .hs-arrow {
   flex-shrink: 0;
-  font-size: 17px;
-  color: var(--vp-c-text-3);
+  font-family: var(--atlas-mono);
+  font-size: 15px;
+  color: var(--atlas-ink-faint);
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .hs-quick-card:hover .hs-arrow {
-  color: var(--vp-c-brand-1);
+  color: var(--atlas-cobalt);
   transform: translateX(4px);
 }
 
@@ -368,23 +355,25 @@ const flow = [
 
 .hs-cap-card {
   padding: 20px;
-  border: 1px solid var(--vp-c-divider);
+  border: 0;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 88%, transparent);
+  background: var(--atlas-surface);
+  box-shadow: var(--atlas-shadow-panel);
 }
 
 .hs-cap-card h3 {
   margin: 0;
   font-size: 15px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--atlas-ink);
 }
 
 .hs-cap-card p {
   margin: 7px 0 0;
   font-size: 12.5px;
   line-height: 1.7;
-  color: var(--vp-c-text-2);
+  color: var(--atlas-ink-muted);
 }
 
 .hs-flow-section {
@@ -396,24 +385,30 @@ const flow = [
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 14px 18px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 16%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-brand-soft) 28%, transparent);
+  gap: 7px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--atlas-surface);
+  box-shadow: var(--atlas-shadow-panel);
 }
 
 .hs-flow-node {
   padding: 4px 10px;
-  font-size: 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 6px;
+  background: var(--atlas-paper);
+  font-family: var(--atlas-mono);
+  font-size: 10.5px;
   font-weight: 600;
-  color: var(--vp-c-text-2);
+  letter-spacing: 0.01em;
+  color: var(--atlas-ink-soft);
   white-space: nowrap;
 }
 
 .hs-flow-arrow {
-  font-size: 13px;
-  color: var(--vp-c-brand-2);
+  font-size: 12px;
+  color: var(--atlas-cobalt);
 }
 
 .hs-cta-section {
@@ -426,26 +421,26 @@ const flow = [
   justify-content: space-between;
   gap: 24px;
   padding: 26px 30px;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 18%, transparent);
+  border: 0;
   border-radius: 18px;
   background:
-    radial-gradient(420px 180px at 0% 0%, rgba(20, 184, 166, 0.13), transparent 70%),
-    radial-gradient(380px 180px at 100% 100%, rgba(251, 146, 60, 0.08), transparent 70%),
-    var(--vp-c-bg-elv);
+    radial-gradient(420px 200px at 0% 0%, color-mix(in srgb, var(--atlas-cobalt) 9%, transparent), transparent 70%),
+    var(--atlas-surface);
+  box-shadow: var(--atlas-shadow-panel);
 }
 
 .hs-cta h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--vp-c-text-1);
+  letter-spacing: -0.035em;
+  color: var(--atlas-ink);
 }
 
 .hs-cta p {
   margin: 6px 0 0;
-  font-size: 13.5px;
-  color: var(--vp-c-text-2);
+  font-size: 13px;
+  color: var(--atlas-ink-muted);
 }
 
 .hs-cta-actions {
@@ -457,14 +452,15 @@ const flow = [
 .hs-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 13.5px;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .hs-cta-btn:hover {
@@ -473,29 +469,37 @@ const flow = [
 
 .hs-cta-btn-icon {
   display: inline-flex;
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .hs-cta-btn-icon :deep(svg) {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .hs-cta-btn--primary {
-  background: linear-gradient(120deg, #0d9488, #14b8a6 55%, #65a30d);
+  border-color: var(--atlas-brand-solid);
+  background: var(--atlas-brand-solid);
   color: #fff;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--atlas-brand-solid) 80%, transparent);
+}
+
+.hs-cta-btn--primary:hover {
+  border-color: var(--atlas-brand-hover);
+  background: var(--atlas-brand-hover);
 }
 
 .hs-cta-btn--secondary {
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-2) 28%, transparent);
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 86%, transparent);
-  color: var(--vp-c-brand-1);
+  border-color: var(--atlas-line);
+  background: var(--atlas-surface);
+  color: var(--atlas-ink-soft);
+  box-shadow: var(--atlas-shadow-panel);
 }
 
 .hs-cta-btn--secondary:hover {
-  border-color: color-mix(in srgb, var(--vp-c-brand-2) 48%, transparent);
-  background: var(--vp-c-bg-elv);
+  border-color: var(--atlas-line-strong);
+  color: var(--atlas-ink);
 }
 
 @media (min-width: 640px) {
@@ -527,7 +531,7 @@ const flow = [
   }
 
   .hs-flow {
-    border-radius: 16px;
+    border-radius: 12px;
   }
 
   .hs-cta {

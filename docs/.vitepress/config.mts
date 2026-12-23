@@ -14,7 +14,7 @@ export default withMermaid(defineConfig({
   // 文档里有大量指向本机环境的 http://localhost 链接，不是站点内部页面
   ignoreDeadLinks: [/^http:\/\/localhost/],
   head: [
-    ['meta', { name: 'theme-color', content: '#3451b2' }],
+    ['meta', { name: 'theme-color', content: '#2f4bff' }],
     // head 里的 href 不会被 VitePress 自动加 base，这里手动拼
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}image/logo.svg` }],
   ],
@@ -27,19 +27,19 @@ export default withMermaid(defineConfig({
   mermaid: {
     theme: 'base',
     themeVariables: {
-      primaryColor: '#e7f8f3',
-      primaryBorderColor: '#14b8a6',
-      primaryTextColor: '#1f2937',
-      lineColor: '#0f766e',
-      secondaryColor: '#ecfdf5',
+      primaryColor: '#eef1ff',
+      primaryBorderColor: '#2f4bff',
+      primaryTextColor: '#121318',
+      lineColor: '#2f4bff',
+      secondaryColor: '#fafaf7',
       tertiaryColor: '#ffffff',
       background: '#ffffff',
-      mainBkg: '#e7f8f3',
-      nodeBorder: '#14b8a6',
-      clusterBkg: '#f7fdfb',
-      clusterBorder: '#99f6e4',
+      mainBkg: '#eef1ff',
+      nodeBorder: '#2f4bff',
+      clusterBkg: '#fafaf7',
+      clusterBorder: '#dce2ff',
       edgeLabelBackground: '#ffffff',
-      fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
+      fontFamily: 'Manrope, Inter, ui-sans-serif, system-ui, sans-serif',
       fontSize: '14px',
     },
   },
@@ -58,8 +58,16 @@ export default withMermaid(defineConfig({
     logo: { light: '/image/logo.svg', dark: '/image/logo.svg' },
 
     nav: [
-      { text: 'View 开发环境', link: '/view/', activeMatch: '/view/' },
-      { text: 'Multica Agent', link: '/guide/opencode', activeMatch: '/guide/' },
+      {
+        text: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 14l2 2-2 2"/><path d="M13 18h3"/></svg><span>View 开发环境</span>',
+        link: '/view/',
+        activeMatch: '/view/',
+      },
+      {
+        text: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 5v3"/><circle cx="12" cy="4" r="1"/><path d="M9 13v1M15 13v1M9 17h6"/></svg><span>Multica Agent</span>',
+        link: '/guide/opencode',
+        activeMatch: '/guide/',
+      },
     ],
 
     sidebar: {

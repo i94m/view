@@ -21,7 +21,7 @@ defineProps({
     shape-rendering="geometricPrecision"
   >
     <path d="M20 5v6" stroke="var(--bot-a)" stroke-width="2" stroke-linecap="round" />
-    <circle cx="20" cy="4" r="3" fill="#bef264" stroke="var(--bot-b)" stroke-width="1" />
+    <circle cx="20" cy="4" r="3" fill="var(--atlas-lime, #d9f25f)" stroke="var(--bot-b)" stroke-width="1" />
     <rect x="3.5" y="18" width="4" height="9" rx="2" fill="var(--bot-b)" />
     <rect x="32.5" y="18" width="4" height="9" rx="2" fill="var(--bot-b)" />
     <rect x="7" y="11" width="26" height="24" rx="9" fill="var(--bot-a)" stroke="var(--bot-b)" stroke-width="1.5" />
@@ -34,8 +34,8 @@ defineProps({
 
 <style scoped>
 .bot-avatar {
-  --bot-a: #14b8a6;
-  --bot-b: #0f766e;
+  --bot-a: #0e9e8a;
+  --bot-b: #0a6b60;
   display: block;
   flex-shrink: 0;
 }
@@ -51,22 +51,22 @@ defineProps({
 }
 
 .bot-avatar--sky {
-  --bot-a: #38bdf8;
-  --bot-b: #0284c7;
+  --bot-a: #2c8fe0;
+  --bot-b: #1d5f98;
 }
 
 .bot-avatar--lime {
-  --bot-a: #84cc16;
-  --bot-b: #4d7c0f;
+  --bot-a: #b7d142;
+  --bot-b: #5e6e16;
 }
 
 .bot-avatar--coral {
-  --bot-a: #fb923c;
-  --bot-b: #ea580c;
+  --bot-a: #c67a06;
+  --bot-b: #8a5300;
 }
 
 .bot-avatar--violet {
-  --bot-a: #a78bfa;
-  --bot-b: #7c3aed;
+  --bot-a: #6e5ae8;
+  --bot-b: #4d3bb8;
 }
 </style>

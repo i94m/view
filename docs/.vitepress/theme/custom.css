@@ -1,213 +1,165 @@
-/**
- * Colors: Solid
- * -------------------------------------------------------------------------- */
+/* ============================================================
+   View DevKit Docs · Atlas Theme
+   Paper / Ink / Ultramarine + Signal Lime
+   （与 multica-console 的 Atlas 设计系统保持一致）
+   ============================================================ */
 
+/* ---------- 1. Atlas tokens ---------- */
 :root {
+    --atlas-canvas: #f5f5f1;
+    --atlas-paper: #fafaf7;
+    --atlas-surface: #ffffff;
+    --atlas-line: rgb(18 19 24 / 10%);
+    --atlas-line-soft: rgb(18 19 24 / 6.5%);
+    --atlas-line-strong: rgb(18 19 24 / 16%);
+    --atlas-hover: rgb(18 19 24 / 4%);
+    --atlas-neutral-mark: rgb(18 19 24 / 22%);
+
+    --atlas-ink: #121318;
+    --atlas-ink-soft: #2e3037;
+    --atlas-ink-muted: #61646e;
+    --atlas-ink-faint: #8d9099;
+
+    --atlas-cobalt: #2f4bff;
+    --atlas-cobalt-hover: #1f36db;
+    --atlas-cobalt-700: #1a2cb0;
+    --atlas-cobalt-50: #eef1ff;
+    --atlas-cobalt-100: #dce2ff;
+    --atlas-brand-solid: #2f4bff;
+    --atlas-brand-hover: #1f36db;
+
+    --atlas-lime: #d9f25f;
+    --atlas-on-lime: #121318;
+
+    --atlas-teal: #0e9e8a;
+    --atlas-teal-50: #e8f8f5;
+    --atlas-sky: #2c8fe0;
+    --atlas-sky-50: #eaf4fd;
+    --atlas-violet: #6e5ae8;
+    --atlas-violet-50: #f0edff;
+    --atlas-rose: #c94f7c;
+    --atlas-rose-50: #fceef3;
+    --atlas-amber: #c67a06;
+    --atlas-amber-50: #fcf3e4;
+    --atlas-orange: #b45309;
+    --atlas-orange-50: #fbf1e6;
+
+    --atlas-positive: #0b7a53;
+    --atlas-positive-bg: #eaf7f0;
+    --atlas-status-online: #0fa968;
+    --atlas-warning: #9a5b0b;
+    --atlas-warning-bg: #fcf3e4;
+    --atlas-danger: #b42318;
+    --atlas-danger-bg: #fdecea;
+    --atlas-danger-solid: #b42318;
+    --atlas-code-bg: #eef0ea;
+
+    --atlas-focus-ring: color-mix(in srgb, var(--atlas-cobalt) 52%, transparent);
+    --atlas-focus-halo: color-mix(in srgb, var(--atlas-cobalt) 16%, transparent);
+
+    --atlas-radius-panel: 16px;
+    --atlas-radius-hero: 18px;
+    --atlas-radius-ctl: 9px;
+    --atlas-radius-tag: 6px;
+
+    --atlas-shadow-panel: 0 1px 2px rgba(18, 19, 24, 0.03);
+    --atlas-shadow-float: 0 16px 40px -28px rgba(18, 19, 24, 0.28);
+
+    --atlas-sans: 'Manrope Variable', 'Manrope', Inter, 'PingFang SC', 'Hiragino Sans GB',
+        'Microsoft YaHei', system-ui, sans-serif;
+    --atlas-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    /* 兼容旧的内部变量名，统一指向 Atlas token */
+    --ui-accent-lime: var(--atlas-lime);
+    --ui-accent-coral: var(--atlas-orange);
+    --ui-nav-bg: color-mix(in srgb, var(--atlas-paper) 88%, transparent);
+    --ui-search-bg: var(--atlas-surface);
+    --ui-search-border: var(--atlas-line);
+    --ui-card-bg: var(--atlas-surface);
+    --ui-hover-bg: var(--atlas-hover);
+    --ui-code-shadow: var(--atlas-shadow-panel);
+}
+
+.dark {
+    --atlas-canvas: #111318;
+    --atlas-paper: #171a21;
+    --atlas-surface: #1c2029;
+    --atlas-line: rgb(222 230 255 / 14%);
+    --atlas-line-soft: rgb(222 230 255 / 9%);
+    --atlas-line-strong: rgb(222 230 255 / 25%);
+    --atlas-hover: rgb(222 230 255 / 8%);
+    --atlas-neutral-mark: rgb(222 230 255 / 35%);
+
+    --atlas-ink: #f0f2f9;
+    --atlas-ink-soft: #dfe3ee;
+    --atlas-ink-muted: #b5bdcd;
+    --atlas-ink-faint: #9ca7bd;
+
+    --atlas-cobalt: #8699ff;
+    --atlas-cobalt-hover: #bac5ff;
+    --atlas-cobalt-700: #bac5ff;
+    --atlas-cobalt-50: #262e4e;
+    --atlas-cobalt-100: #37436d;
+    --atlas-brand-solid: #445ad8;
+    --atlas-brand-hover: #394fc5;
+
+    --atlas-teal: #58d5bf;
+    --atlas-teal-50: #1a3534;
+    --atlas-sky: #79c4ff;
+    --atlas-sky-50: #1b3448;
+    --atlas-violet: #b4a5ff;
+    --atlas-violet-50: #30294a;
+    --atlas-rose: #f493b6;
+    --atlas-rose-50: #3a2635;
+    --atlas-amber: #f3bd66;
+    --atlas-amber-50: #392d22;
+    --atlas-orange: #f3a374;
+    --atlas-orange-50: #392d22;
+
+    --atlas-positive: #73dab0;
+    --atlas-positive-bg: #1a362e;
+    --atlas-status-online: #53cb96;
+    --atlas-warning: #f3bf73;
+    --atlas-warning-bg: #392d22;
+    --atlas-danger: #ffa49f;
+    --atlas-danger-bg: #43282d;
+    --atlas-danger-solid: #b74744;
+    --atlas-code-bg: #0c0f14;
+
+    --atlas-shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.16);
+    --atlas-shadow-float: 0 16px 40px -28px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 2. VitePress token mapping ---------- */
+:root {
+    --vp-font-family-base: var(--atlas-sans);
+    --vp-font-family-mono: var(--atlas-mono);
+
     --vp-c-white: #ffffff;
     --vp-c-black: #000000;
 
-    --vp-c-neutral: var(--vp-c-black);
-    --vp-c-neutral-inverse: var(--vp-c-white);
-}
+    --vp-c-bg: var(--atlas-canvas);
+    --vp-c-bg-alt: var(--atlas-paper);
+    --vp-c-bg-soft: color-mix(in srgb, var(--atlas-paper) 65%, var(--atlas-canvas));
+    --vp-c-bg-elv: var(--atlas-surface);
 
-.dark {
-    --vp-c-neutral: var(--vp-c-white);
-    --vp-c-neutral-inverse: var(--vp-c-black);
-}
+    --vp-c-border: var(--atlas-line-strong);
+    --vp-c-divider: var(--atlas-line);
+    --vp-c-gutter: var(--atlas-line-soft);
 
-/**
- * Colors: Palette
- *
- * The primitive colors used for accent colors. These colors are referenced
- * by functional colors such as "Text", "Background", or "Brand".
- *
- * Each colors have exact same color scale system with 3 levels of solid
- * colors with different brightness, and 1 soft color.
- *
- * - `XXX-1`: The most solid color used mainly for colored text. It must
- *   satisfy the contrast ratio against when used on top of `XXX-soft`.
- *
- * - `XXX-2`: The color used mainly for hover state of the button.
- *
- * - `XXX-3`: The color for solid background, such as bg color of the button.
- *    It must satisfy the contrast ratio with pure white (#ffffff) text on
- *    top of it.
- *
- * - `XXX-soft`: The color used for subtle background such as custom container
- *    or badges. It must satisfy the contrast ratio when putting `XXX-1` colors
- *    on top of it.
- *
- *    The soft color must be semi transparent alpha channel. This is crucial
- *    because it allows adding multiple "soft" colors on top of each other
- *    to create a accent, such as when having inline code block inside
- *    custom containers.
- * -------------------------------------------------------------------------- */
+    --vp-c-text-1: var(--atlas-ink);
+    --vp-c-text-2: var(--atlas-ink-muted);
+    --vp-c-text-3: var(--atlas-ink-faint);
 
-:root {
-    --vp-c-gray-1: #dddde3;
-    --vp-c-gray-2: #e4e4e9;
-    --vp-c-gray-3: #ebebef;
-    --vp-c-gray-soft: rgba(142, 150, 170, 0.14);
+    --vp-c-default-1: var(--atlas-ink-soft);
+    --vp-c-default-2: color-mix(in srgb, var(--atlas-surface) 80%, var(--atlas-hover));
+    --vp-c-default-3: var(--atlas-surface);
+    --vp-c-default-soft: var(--atlas-hover);
 
-    --vp-c-indigo-1: #3451b2;
-    --vp-c-indigo-2: #3a5ccc;
-    --vp-c-indigo-3: #5672cd;
-    --vp-c-indigo-soft: rgba(100, 108, 255, 0.14);
-
-    --vp-c-green-1: #18794e;
-    --vp-c-green-2: #299764;
-    --vp-c-green-3: #30a46c;
-    --vp-c-green-soft: rgba(16, 185, 129, 0.14);
-
-    --vp-c-yellow-1: #915930;
-    --vp-c-yellow-2: #946300;
-    --vp-c-yellow-3: #9f6a00;
-    --vp-c-yellow-soft: rgba(234, 179, 8, 0.14);
-
-    --vp-c-red-1: #b8272c;
-    --vp-c-red-2: #d5393e;
-    --vp-c-red-3: #e0575b;
-    --vp-c-red-soft: rgba(244, 63, 94, 0.14);
-
-    --vp-c-sponsor: #db2777;
-}
-
-.dark {
-    --vp-c-gray-1: #515c67;
-    --vp-c-gray-2: #414853;
-    --vp-c-gray-3: #32363f;
-    --vp-c-gray-soft: rgba(101, 117, 133, 0.16);
-
-    --vp-c-indigo-1: #a8b1ff;
-    --vp-c-indigo-2: #5c73e7;
-    --vp-c-indigo-3: #3e63dd;
-    --vp-c-indigo-soft: rgba(100, 108, 255, 0.16);
-
-    --vp-c-green-1: #3dd68c;
-    --vp-c-green-2: #30a46c;
-    --vp-c-green-3: #298459;
-    --vp-c-green-soft: rgba(16, 185, 129, 0.16);
-
-    --vp-c-yellow-1: #f9b44e;
-    --vp-c-yellow-2: #da8b17;
-    --vp-c-yellow-3: #a46a0a;
-    --vp-c-yellow-soft: rgba(234, 179, 8, 0.16);
-
-    --vp-c-red-1: #f66f81;
-    --vp-c-red-2: #f14158;
-    --vp-c-red-3: #b62a3c;
-    --vp-c-red-soft: rgba(244, 63, 94, 0.16);
-}
-
-/**
- * Colors: Background
- *
- * - `bg`: The bg color used for main screen.
- *
- * - `bg-alt`: The alternative bg color used in places such as "sidebar",
- *   or "code block".
- *
- * - `bg-elv`: The elevated bg color. This is used at parts where it "floats",
- *   such as "dialog".
- *
- * - `bg-soft`: The bg color to slightly ditinguish some components from
- *   the page. Used for things like "carbon ads" or "table".
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-c-bg: #ffffff;
-    --vp-c-bg-alt: #f6f6f7;
-    --vp-c-bg-elv: #ffffff;
-    --vp-c-bg-soft: #f6f6f7;
-}
-
-.dark {
-    --vp-c-bg: #1b1b1f;
-    --vp-c-bg-alt: #161618;
-    --vp-c-bg-elv: #202127;
-    --vp-c-bg-soft: #202127;
-}
-
-/**
- * Colors: Borders
- *
- * - `divider`: This is used for separators. This is used to divide sections
- *   within the same components, such as having separator on "h2" heading.
- *
- * - `border`: This is designed for borders on interactive components.
- *   For example this should be used for a button outline.
- *
- * - `gutter`: This is used to divide components in the page. For example
- *   the header and the lest of the page.
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-c-border: #c2c2c4;
-    --vp-c-divider: #e2e2e3;
-    --vp-c-gutter: #e2e2e3;
-}
-
-.dark {
-    --vp-c-border: #3c3f44;
-    --vp-c-divider: #2e2e32;
-    --vp-c-gutter: #000000;
-}
-
-/**
- * Colors: Text
- *
- * - `text-1`: Used for primary text.
- *
- * - `text-2`: Used for muted texts, such as "inactive menu" or "info texts".
- *
- * - `text-3`: Used for subtle texts, such as "placeholders" or "caret icon".
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-c-text-1: rgba(60, 60, 67);
-    --vp-c-text-2: rgba(60, 60, 67, 0.78);
-    --vp-c-text-3: rgba(60, 60, 67, 0.56);
-}
-
-.dark {
-    --vp-c-text-1: rgba(255, 255, 245, 0.86);
-    --vp-c-text-2: rgba(235, 235, 245, 0.6);
-    --vp-c-text-3: rgba(235, 235, 245, 0.38);
-}
-
-/**
- * Colors: Function
- *
- * - `default`: The color used purely for subtle indication without any
- *   special meanings attched to it such as bg color for menu hover state.
- *
- * - `brand`: Used for primary brand colors, such as link text, button with
- *   brand theme, etc.
- *
- * - `tip`: Used to indicate useful information. The default theme uses the
- *   brand color for this by default.
- *
- * - `warning`: Used to indicate warning to the users. Used in custom
- *   container, badges, etc.
- *
- * - `danger`: Used to show error, or dangerous message to the users. Used
- *   in custom container, badges, etc.
- *
- * To understand the scaling system, refer to "Colors: Palette" section.
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-c-default-1: var(--vp-c-gray-1);
-    --vp-c-default-2: var(--vp-c-gray-2);
-    --vp-c-default-3: var(--vp-c-gray-3);
-    --vp-c-default-soft: var(--vp-c-gray-soft);
-
-    --vp-c-brand-1: var(--vp-c-indigo-1);
-    --vp-c-brand-2: var(--vp-c-indigo-2);
-    --vp-c-brand-3: var(--vp-c-indigo-3);
-    --vp-c-brand-soft: var(--vp-c-indigo-soft);
-
-    /* DEPRECATED: Use `--vp-c-brand-1` instead. */
+    --vp-c-brand-1: var(--atlas-cobalt-700);
+    --vp-c-brand-2: var(--atlas-cobalt);
+    --vp-c-brand-3: var(--atlas-brand-solid);
+    --vp-c-brand-soft: color-mix(in srgb, var(--atlas-cobalt) 12%, transparent);
     --vp-c-brand: var(--vp-c-brand-1);
 
     --vp-c-tip-1: var(--vp-c-brand-1);
@@ -215,437 +167,286 @@
     --vp-c-tip-3: var(--vp-c-brand-3);
     --vp-c-tip-soft: var(--vp-c-brand-soft);
 
-    --vp-c-warning-1: var(--vp-c-yellow-1);
-    --vp-c-warning-2: var(--vp-c-yellow-2);
-    --vp-c-warning-3: var(--vp-c-yellow-3);
-    --vp-c-warning-soft: var(--vp-c-yellow-soft);
+    --vp-c-warning-1: var(--atlas-warning);
+    --vp-c-warning-2: var(--atlas-amber);
+    --vp-c-warning-3: var(--atlas-amber);
+    --vp-c-warning-soft: var(--atlas-warning-bg);
 
-    --vp-c-danger-1: var(--vp-c-red-1);
-    --vp-c-danger-2: var(--vp-c-red-2);
-    --vp-c-danger-3: var(--vp-c-red-3);
-    --vp-c-danger-soft: var(--vp-c-red-soft);
-}
+    --vp-c-danger-1: var(--atlas-danger);
+    --vp-c-danger-2: var(--atlas-danger);
+    --vp-c-danger-3: var(--atlas-danger-solid);
+    --vp-c-danger-soft: var(--atlas-danger-bg);
 
-/**
- * Typography
- * -------------------------------------------------------------------------- */
+    --vp-c-sponsor: var(--atlas-rose);
 
-:root {
-    --vp-font-family-base: 'Chinese Quotes', 'Inter var', 'Inter', ui-sans-serif,
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Helvetica, Arial, 'Noto Sans', sans-serif,
-    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --vp-font-family-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco,
-    Consolas, 'Liberation Mono', 'Courier New', monospace;
-}
+    --vp-shadow-1: 0 1px 2px rgba(18, 19, 24, 0.04);
+    --vp-shadow-2: 0 4px 12px rgba(18, 19, 24, 0.06), 0 1px 3px rgba(18, 19, 24, 0.04);
+    --vp-shadow-3: 0 12px 32px rgba(18, 19, 24, 0.1), 0 2px 6px rgba(18, 19, 24, 0.06);
+    --vp-shadow-4: 0 14px 44px rgba(18, 19, 24, 0.12), 0 3px 9px rgba(18, 19, 24, 0.08);
+    --vp-shadow-5: 0 18px 56px rgba(18, 19, 24, 0.16), 0 4px 12px rgba(18, 19, 24, 0.1);
 
-/**
- * Shadows
- * -------------------------------------------------------------------------- */
+    --vp-layout-max-width: 1440px;
+    --vp-sidebar-width: 240px;
+    --vp-nav-height: 58px;
+    --vp-nav-bg-color: var(--atlas-paper);
+    --vp-nav-screen-bg-color: var(--atlas-paper);
+    --vp-nav-logo-height: 23px;
+    --vp-local-nav-bg-color: var(--atlas-canvas);
+    --vp-sidebar-bg-color: var(--atlas-paper);
+    --vp-backdrop-bg-color: rgba(18, 19, 24, 0.42);
 
-:root {
-    --vp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-    --vp-shadow-2: 0 3px 12px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.07);
-    --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
-    --vp-shadow-4: 0 14px 44px rgba(0, 0, 0, 0.12), 0 3px 9px rgba(0, 0, 0, 0.12);
-    --vp-shadow-5: 0 18px 56px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.16);
-}
+    --vp-code-line-height: 1.7;
+    --vp-code-font-size: 0.875em;
+    --vp-code-color: var(--atlas-cobalt-700);
+    --vp-code-link-color: var(--atlas-cobalt-700);
+    --vp-code-link-hover-color: var(--atlas-cobalt);
+    --vp-code-bg: var(--atlas-paper);
+    --vp-code-block-color: var(--atlas-ink-soft);
+    --vp-code-block-bg: var(--atlas-code-bg);
+    --vp-code-block-divider-color: var(--atlas-line);
+    --vp-code-lang-color: var(--atlas-ink-faint);
+    --vp-code-line-highlight-color: var(--atlas-hover);
+    --vp-code-line-number-color: var(--atlas-ink-faint);
+    --vp-code-line-diff-add-color: var(--atlas-positive-bg);
+    --vp-code-line-diff-add-symbol-color: var(--atlas-positive);
+    --vp-code-line-diff-remove-color: var(--atlas-danger-bg);
+    --vp-code-line-diff-remove-symbol-color: var(--atlas-danger);
+    --vp-code-line-warning-color: var(--atlas-warning-bg);
+    --vp-code-line-error-color: var(--atlas-danger-bg);
+    --vp-code-copy-code-border-color: var(--atlas-line);
+    --vp-code-copy-code-bg: var(--atlas-surface);
+    --vp-code-copy-code-hover-border-color: var(--atlas-line-strong);
+    --vp-code-copy-code-hover-bg: var(--atlas-surface);
+    --vp-code-copy-code-active-text: var(--atlas-ink-soft);
+    --vp-code-tab-divider: var(--atlas-line);
+    --vp-code-tab-text-color: var(--atlas-ink-muted);
+    --vp-code-tab-bg: var(--atlas-paper);
+    --vp-code-tab-hover-text-color: var(--atlas-ink);
+    --vp-code-tab-active-text-color: var(--atlas-ink);
+    --vp-code-tab-active-bar-color: var(--atlas-cobalt);
 
-/**
- * Z-indexes
- * -------------------------------------------------------------------------- */
+    --vp-button-brand-border: transparent;
+    --vp-button-brand-text: #ffffff;
+    --vp-button-brand-bg: var(--atlas-brand-solid);
+    --vp-button-brand-hover-border: transparent;
+    --vp-button-brand-hover-text: #ffffff;
+    --vp-button-brand-hover-bg: var(--atlas-brand-hover);
+    --vp-button-brand-active-border: transparent;
+    --vp-button-brand-active-text: #ffffff;
+    --vp-button-brand-active-bg: var(--atlas-brand-hover);
+    --vp-button-alt-border: var(--atlas-line);
+    --vp-button-alt-text: var(--atlas-ink-soft);
+    --vp-button-alt-bg: var(--atlas-surface);
+    --vp-button-alt-hover-border: var(--atlas-line-strong);
+    --vp-button-alt-hover-text: var(--atlas-ink);
+    --vp-button-alt-hover-bg: var(--atlas-surface);
+    --vp-button-alt-active-border: var(--atlas-line-strong);
+    --vp-button-alt-active-text: var(--atlas-ink);
+    --vp-button-alt-active-bg: var(--atlas-paper);
+    --vp-button-sponsor-border: var(--atlas-line);
+    --vp-button-sponsor-text: var(--atlas-ink-muted);
+    --vp-button-sponsor-bg: transparent;
+    --vp-button-sponsor-hover-border: var(--atlas-rose);
+    --vp-button-sponsor-hover-text: var(--atlas-rose);
+    --vp-button-sponsor-hover-bg: transparent;
+    --vp-button-sponsor-active-border: var(--atlas-rose);
+    --vp-button-sponsor-active-text: var(--atlas-rose);
+    --vp-button-sponsor-active-bg: transparent;
 
-:root {
-    --vp-z-index-footer: 10;
-    --vp-z-index-local-nav: 20;
-    --vp-z-index-nav: 30;
-    --vp-z-index-layout-top: 40;
-    --vp-z-index-backdrop: 50;
-    --vp-z-index-sidebar: 60;
-}
+    --vp-input-border-color: var(--atlas-line);
+    --vp-input-bg-color: var(--atlas-surface);
+    --vp-input-switch-bg-color: var(--atlas-line);
 
-/**
- * Icons
- * -------------------------------------------------------------------------- */
+    --vp-local-search-bg: var(--atlas-surface);
+    --vp-local-search-result-bg: var(--atlas-surface);
+    --vp-local-search-result-border: transparent;
+    --vp-local-search-result-selected-bg: var(--atlas-cobalt-50);
+    --vp-local-search-result-selected-border: color-mix(
+        in srgb,
+        var(--atlas-cobalt) 35%,
+        var(--atlas-line)
+    );
+    --vp-local-search-highlight-bg: var(--atlas-lime);
+    --vp-local-search-highlight-text: var(--atlas-on-lime);
 
-:root {
-    --vp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='20' width='20' stroke='rgba(128,128,128,1)' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2'/%3E%3C/svg%3E");
-    --vp-icon-copied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='20' width='20' stroke='rgba(128,128,128,1)' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4'/%3E%3C/svg%3E");
-}
+    --vp-custom-block-font-size: 13.5px;
+    --vp-custom-block-code-font-size: 12.5px;
+    --vp-custom-block-info-border: var(--atlas-line);
+    --vp-custom-block-info-text: var(--atlas-ink-soft);
+    --vp-custom-block-info-bg: var(--atlas-paper);
+    --vp-custom-block-info-code-bg: var(--atlas-surface);
+    --vp-custom-block-tip-border: var(--atlas-line);
+    --vp-custom-block-tip-text: var(--atlas-ink-soft);
+    --vp-custom-block-tip-bg: var(--atlas-paper);
+    --vp-custom-block-tip-code-bg: var(--atlas-surface);
+    --vp-custom-block-warning-border: var(--atlas-line);
+    --vp-custom-block-warning-text: var(--atlas-ink-soft);
+    --vp-custom-block-warning-bg: var(--atlas-warning-bg);
+    --vp-custom-block-warning-code-bg: var(--atlas-surface);
+    --vp-custom-block-danger-border: var(--atlas-line);
+    --vp-custom-block-danger-text: var(--atlas-ink-soft);
+    --vp-custom-block-danger-bg: var(--atlas-danger-bg);
+    --vp-custom-block-danger-code-bg: var(--atlas-surface);
+    --vp-custom-block-details-border: var(--atlas-line);
+    --vp-custom-block-details-text: var(--atlas-ink-soft);
+    --vp-custom-block-details-bg: var(--atlas-paper);
+    --vp-custom-block-details-code-bg: var(--atlas-surface);
 
-/**
- * Layouts
- * -------------------------------------------------------------------------- */
+    --vp-home-hero-name-color: transparent;
+    --vp-home-hero-name-background: linear-gradient(
+        120deg,
+        var(--atlas-cobalt-700) 0%,
+        var(--atlas-cobalt) 48%,
+        var(--atlas-teal) 100%
+    );
+    --vp-home-hero-image-background-image: linear-gradient(
+        -45deg,
+        var(--atlas-cobalt) 50%,
+        var(--atlas-lime) 50%
+    );
+    --vp-home-hero-image-filter: blur(98px);
 
-:root {
-    --vp-layout-max-width: 1680px;
-}
-
-/**
- * Component: Header Anchor
- * -------------------------------------------------------------------------- */
-
-:root {
     --vp-header-anchor-symbol: '#';
 }
 
-/**
- * Component: Code
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-code-line-height: 1.7;
-    --vp-code-font-size: 0.875em;
-    --vp-code-color: var(--vp-c-brand-1);
-    --vp-code-link-color: var(--vp-c-brand-1);
-    --vp-code-link-hover-color: var(--vp-c-brand-2);
-    --vp-code-bg: var(--vp-c-default-soft);
-
-    --vp-code-block-color: var(--vp-c-text-2);
-    --vp-code-block-bg: var(--vp-c-bg-alt);
-    --vp-code-block-divider-color: var(--vp-c-gutter);
-
-    --vp-code-lang-color: var(--vp-c-text-3);
-
-    --vp-code-line-highlight-color: var(--vp-c-default-soft);
-    --vp-code-line-number-color: var(--vp-c-text-3);
-
-    --vp-code-line-diff-add-color: var(--vp-c-green-soft);
-    --vp-code-line-diff-add-symbol-color: var(--vp-c-green-1);
-
-    --vp-code-line-diff-remove-color: var(--vp-c-red-soft);
-    --vp-code-line-diff-remove-symbol-color: var(--vp-c-red-1);
-
-    --vp-code-line-warning-color: var(--vp-c-yellow-soft);
-    --vp-code-line-error-color: var(--vp-c-red-soft);
-
-    --vp-code-copy-code-border-color: var(--vp-c-divider);
-    --vp-code-copy-code-bg: var(--vp-c-bg-soft);
-    --vp-code-copy-code-hover-border-color: var(--vp-c-divider);
-    --vp-code-copy-code-hover-bg: var(--vp-c-bg);
-    --vp-code-copy-code-active-text: var(--vp-c-text-2);
-    --vp-code-copy-copied-text-content: 'Copied';
-
-    --vp-code-tab-divider: var(--vp-code-block-divider-color);
-    --vp-code-tab-text-color: var(--vp-c-text-2);
-    --vp-code-tab-bg: var(--vp-code-block-bg);
-    --vp-code-tab-hover-text-color: var(--vp-c-text-1);
-    --vp-code-tab-active-text-color: var(--vp-c-text-1);
-    --vp-code-tab-active-bar-color: var(--vp-c-brand-1);
-}
-
-/**
- * Component: Button
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-button-brand-border: transparent;
-    --vp-button-brand-text: var(--vp-c-white);
-    --vp-button-brand-bg: var(--vp-c-brand-3);
-    --vp-button-brand-hover-border: transparent;
-    --vp-button-brand-hover-text: var(--vp-c-white);
-    --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-    --vp-button-brand-active-border: transparent;
-    --vp-button-brand-active-text: var(--vp-c-white);
-    --vp-button-brand-active-bg: var(--vp-c-brand-1);
-
-    --vp-button-alt-border: transparent;
-    --vp-button-alt-text: var(--vp-c-text-1);
-    --vp-button-alt-bg: var(--vp-c-default-3);
-    --vp-button-alt-hover-border: transparent;
-    --vp-button-alt-hover-text: var(--vp-c-text-1);
-    --vp-button-alt-hover-bg: var(--vp-c-default-2);
-    --vp-button-alt-active-border: transparent;
-    --vp-button-alt-active-text: var(--vp-c-text-1);
-    --vp-button-alt-active-bg: var(--vp-c-default-1);
-
-    --vp-button-sponsor-border: var(--vp-c-text-2);
-    --vp-button-sponsor-text: var(--vp-c-text-2);
-    --vp-button-sponsor-bg: transparent;
-    --vp-button-sponsor-hover-border: var(--vp-c-sponsor);
-    --vp-button-sponsor-hover-text: var(--vp-c-sponsor);
-    --vp-button-sponsor-hover-bg: transparent;
-    --vp-button-sponsor-active-border: var(--vp-c-sponsor);
-    --vp-button-sponsor-active-text: var(--vp-c-sponsor);
-    --vp-button-sponsor-active-bg: transparent;
-}
-
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-custom-block-font-size: 14px;
-    --vp-custom-block-code-font-size: 13px;
-
-    --vp-custom-block-info-border: transparent;
-    --vp-custom-block-info-text: var(--vp-c-text-1);
-    --vp-custom-block-info-bg: var(--vp-c-default-soft);
-    --vp-custom-block-info-code-bg: var(--vp-c-default-soft);
-
-    --vp-custom-block-tip-border: transparent;
-    --vp-custom-block-tip-text: var(--vp-c-text-1);
-    --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-    --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
-
-    --vp-custom-block-warning-border: transparent;
-    --vp-custom-block-warning-text: var(--vp-c-text-1);
-    --vp-custom-block-warning-bg: var(--vp-c-warning-soft);
-    --vp-custom-block-warning-code-bg: var(--vp-c-warning-soft);
-
-    --vp-custom-block-danger-border: transparent;
-    --vp-custom-block-danger-text: var(--vp-c-text-1);
-    --vp-custom-block-danger-bg: var(--vp-c-danger-soft);
-    --vp-custom-block-danger-code-bg: var(--vp-c-danger-soft);
-
-    --vp-custom-block-details-border: var(--vp-custom-block-info-border);
-    --vp-custom-block-details-text: var(--vp-custom-block-info-text);
-    --vp-custom-block-details-bg: var(--vp-custom-block-info-bg);
-    --vp-custom-block-details-code-bg: var(--vp-custom-block-info-code-bg);
-}
-
-/**
- * Component: Input
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-input-border-color: var(--vp-c-border);
-    --vp-input-bg-color: var(--vp-c-bg-alt);
-
-    --vp-input-switch-bg-color: var(--vp-c-gray-soft);
-}
-
-/**
- * Component: Nav
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-nav-height: 52px;
-    --vp-nav-bg-color: var(--vp-c-bg);
-    --vp-nav-screen-bg-color: var(--vp-c-bg);
-    --vp-nav-logo-height: 22px;
-}
-
-.hide-nav {
-    --vp-nav-height: 0px;
-}
-
-.hide-nav .VPSidebar {
-    --vp-nav-height: 22px;
-}
-
-/**
- * Component: Local Nav
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-local-nav-bg-color: var(--vp-c-bg);
-}
-
-/**
- * Component: Sidebar
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-sidebar-width: 272px;
-    --vp-sidebar-bg-color: var(--vp-c-bg-alt);
-}
-
-/**
- * Colors Backdrop
- * -------------------------------------------------------------------------- */
-
-:root {
-    --vp-backdrop-bg-color: rgba(0, 0, 0, 0.6);
-}
-
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
-
-:root {
-    /* 标题 */
-    --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: linear-gradient(120deg, #0f766e 0%, #14b8a6 38%, #84cc16 68%, #fb923c 100%);
-
-    /* 图标背景 */
-    --vp-home-hero-image-background-image: linear-gradient(-45deg, #14b8a6 50%, #fb923c 50%);
-    --vp-home-hero-image-filter: blur(98px);
-}
-/**
- * Fix: 带侧边栏的页面里，VPSidebar 是 position:fixed; top:0; z-index:60，
- * 会把 z-index:30 的导航栏（含左上角 logo + 站点标题）盖住，导致标题看不见。
- * 让侧边栏从导航栏下方开始，标题就能正常显示。
- * -------------------------------------------------------------------------- */
-@media (min-width: 960px) {
-    /* 用 !important 覆盖 VitePress scoped 样式 .VPSidebar[data-v-xxx]（0,2,0）*/
-    .VPSidebar {
-        top: var(--vp-nav-height) !important;
-        height: calc(100vh - var(--vp-nav-height)) !important;
-        padding-top: 18px !important;
-    }
-}
-
-/* 侧边栏顶部固定遮罩层在调整导航高度后会留下空白，这里直接隐藏 */
-.VPSidebar .curtain {
-    display: none !important;
-}
-
-/**
- * 侧边栏菜单标签（如「测试」），在 config.mts 的 sidebar text 里用
- * `<span class="sidebar-badge">测试</span>` 插入。
- * -------------------------------------------------------------------------- */
-.VPSidebarItem .sidebar-badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 0 6px;
-    border: 1px solid var(--vp-badge-warning-border);
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 16px;
-    color: var(--vp-badge-warning-text);
-    background-color: var(--vp-badge-warning-bg);
-    vertical-align: 1px;
-}
-
-/**
- * 放宽文档正文区域，减少两侧留白。
- * -------------------------------------------------------------------------- */
-@media (min-width: 960px) {
-    .VPDoc .content {
-        padding-left: 24px !important;
-        padding-right: 24px !important;
-    }
-
-    .VPDoc.has-aside .content-container {
-        max-width: 1000px !important;
-    }
-}
-
-/**
- * 文档中的绿色高亮提示块（如「最省心的用法」）。
- * -------------------------------------------------------------------------- */
-.manual-highlight {
-    margin: 16px 0 24px;
-    padding: 12px 16px;
-    border-left: 4px solid var(--vp-c-green-2);
-    border-radius: 8px;
-    background: var(--vp-c-green-soft);
-}
-
-.manual-highlight p {
-    margin: 0;
-}
-
-.manual-highlight p + p {
-    margin-top: 6px;
-}
-
-/**
- * 文档视觉美化：极光玻璃 · 薄荷青柠
- * -------------------------------------------------------------------------- */
-:root {
-    --ui-accent-lime: #a3e635;
-    --ui-accent-coral: #fb923c;
-    --ui-nav-bg: rgba(255, 255, 255, 0.58);
-    --ui-search-bg: rgba(20, 184, 166, 0.07);
-    --ui-search-border: rgba(20, 184, 166, 18%);
-    --ui-card-bg: rgba(255, 255, 255, 0.82);
-    --ui-hover-bg: rgba(15, 23, 42, 0.035);
-    --ui-code-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-
-    --vp-c-brand-1: #0f766e;
-    --vp-c-brand-2: #14b8a6;
-    --vp-c-brand-3: #2dd4bf;
-    --vp-c-brand-soft: rgba(20, 184, 166, 0.12);
-    --vp-c-tip-1: var(--vp-c-brand-1);
-    --vp-c-tip-2: var(--vp-c-brand-2);
-    --vp-c-tip-3: var(--vp-c-brand-3);
-    --vp-c-tip-soft: var(--vp-c-brand-soft);
-
-
-
-    --vp-c-bg: #fbfdfc;
-    --vp-c-bg-alt: #f5f8f7;
-    --vp-c-bg-soft: #f1f5f4;
-    --vp-c-bg-elv: #ffffff;
-    --vp-c-divider: rgba(15, 118, 110, 0.12);
-    --vp-sidebar-bg-color: #f2faf7;
-    --vp-layout-max-width: 1440px;
-    --vp-sidebar-width: 280px;
-
-    --vp-custom-block-info-bg: #f4f6f8;
-    --vp-custom-block-tip-bg: #f4f6f8;
-}
-
-.dark {
-    --ui-nav-bg: rgba(11, 20, 18, 0.55);
-    --ui-search-bg: rgba(45, 212, 191, 0.08);
-    --ui-search-border: rgba(94, 234, 212, 0.16);
-    --ui-card-bg: rgba(17, 27, 25, 0.78);
-    --ui-hover-bg: rgba(255, 255, 255, 0.04);
-    --ui-code-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-
-    --vp-c-brand-1: #5eead4;
-    --vp-c-brand-2: #2dd4bf;
-    --vp-c-brand-3: #14b8a6;
-    --vp-c-brand-soft: rgba(45, 212, 191, 0.15);
-    --vp-c-tip-1: var(--vp-c-brand-1);
-    --vp-c-tip-2: var(--vp-c-brand-2);
-    --vp-c-tip-3: var(--vp-c-brand-3);
-    --vp-c-tip-soft: var(--vp-c-brand-soft);
-
-    --vp-c-bg: #0b1412;
-    --vp-c-bg-alt: #08110f;
-    --vp-c-bg-soft: #111c1a;
-    --vp-c-bg-elv: #14231f;
-    --vp-c-divider: rgba(255, 255, 255, 0.09);
-    --vp-sidebar-bg-color: #0a1614;
-
-    --vp-custom-block-info-bg: #111c1a;
-    --vp-custom-block-tip-bg: #111c1a;
-}
-
+/* ---------- 3. Base ---------- */
 html {
     scroll-behavior: smooth;
+    background: var(--atlas-canvas);
 }
 
 body {
+    position: relative;
+    isolation: isolate;
+    background: var(--atlas-canvas);
+    color: var(--atlas-ink);
+    font-family: var(--atlas-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-/* 顶部导航栏 */
-.VPNavBar.has-sidebar {
-    background: var(--ui-nav-bg) !important;
-    backdrop-filter: saturate(180%) blur(22px);
-    -webkit-backdrop-filter: saturate(180%) blur(22px);
+/* 蓝图网格 + 轻微氛围底色 */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, var(--atlas-hover) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--atlas-hover) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 var(--vp-nav-height);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 480px);
+    mask-image: linear-gradient(to bottom, #000 0, transparent 480px);
 }
 
-@media (min-width: 960px) {
-    .VPNavBar.has-sidebar .title {
-        background: transparent !important;
-        border-right: none !important;
-    }
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background:
+        radial-gradient(72vw 70vh at 8% -8%, color-mix(in srgb, var(--atlas-teal) 9%, transparent), transparent 72%),
+        radial-gradient(60vw 65vh at 98% 4%, color-mix(in srgb, var(--atlas-cobalt) 13%, transparent), transparent 72%),
+        linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--atlas-paper) 70%, var(--atlas-canvas)) 0%,
+            var(--atlas-canvas) 48%,
+            color-mix(in srgb, var(--atlas-paper) 40%, var(--atlas-canvas)) 100%
+        );
 }
 
-.VPNavBarTitle.has-sidebar .title {
-    border-bottom-color: transparent !important;
+::selection {
+    background: var(--atlas-lime);
+    color: var(--atlas-on-lime);
 }
 
-.VPNavBar.has-sidebar .divider-line {
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(20, 184, 166, 0.16) 18%,
-        rgba(163, 230, 53, 0.14) 52%,
-        rgba(251, 146, 60, 0.10) 82%,
-        transparent
-    ) !important;
+button,
+input,
+textarea,
+select {
+    font-family: var(--atlas-sans);
+}
+
+*:focus-visible {
+    outline: 2px solid var(--atlas-focus-ring);
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--atlas-line-strong);
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- 4. Navbar ---------- */
+.VPNavBar {
+    background: color-mix(in srgb, var(--atlas-paper) 86%, transparent) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    border-bottom: 1px solid var(--atlas-line);
+    box-shadow: 0 1px 2px rgba(18, 19, 24, 0.03);
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        backdrop-filter 0.25s ease;
+}
+
+.dark .VPNavBar {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* 首页顶部：与 Hero 融合，滚动后再恢复毛玻璃 */
+.VPNavBar.home.top:not(.screen-open) {
+    background: transparent !important;
+    border-bottom-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.VPNavBar.screen-open,
+.VPNavBar .content-body,
+.VPNavBar:not(.home.top) .content-body {
+    background: transparent !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar .divider-line {
+    display: none !important;
+}
+
+.VPNavBarTitle .title {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--atlas-ink);
+}
+
+.VPNavBarTitle .title > span {
+    color: var(--atlas-ink);
+    background: none;
+    -webkit-text-fill-color: currentColor;
 }
 
 .VPNavBarTitle .title .logo {
+    margin-right: 2px;
     transition: transform 0.25s ease;
 }
 
@@ -653,106 +454,540 @@ body {
     transform: rotate(-6deg) scale(1.05);
 }
 
-.VPNavBarTitle .title {
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-.VPNavBarTitle .title > span {
-    background: linear-gradient(120deg, var(--vp-c-brand-1), var(--vp-c-brand-2) 58%, #65a30d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.VPNavBar.has-sidebar .VPNavBarMenu {
+.VPNavBarMenu {
     align-items: center;
-    gap: 2px;
+    gap: 4px;
 }
 
-.VPNavBar.has-sidebar .VPNavBarMenuLink {
-    height: 32px;
-    padding: 0 12px;
-    border-radius: 999px;
+.VPNavBar .VPNavBarMenuLink {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
     line-height: 32px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--vp-c-text-2);
-    transition: background-color 0.18s ease, color 0.18s ease;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--atlas-ink-muted);
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
 }
 
-.VPNavBar.has-sidebar .VPNavBarMenuLink:hover {
-    background: var(--vp-c-brand-soft);
-    color: var(--vp-c-brand-1);
+.VPNavBar .VPNavBarMenuLink > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
 }
 
-.VPNavBar.has-sidebar .VPNavBarMenuLink.active {
-    background: var(--vp-c-brand-soft);
-    color: var(--vp-c-brand-1);
+.VPNavBar .VPNavBarMenuLink svg {
+    display: block;
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
 }
 
-.VPNavBar.has-sidebar .VPNavBarMenuLink::after {
+.VPNavBar .VPNavBarMenuLink:hover {
+    background: var(--atlas-hover);
+    color: var(--atlas-ink);
+}
+
+.VPNavBar .VPNavBarMenuLink.active {
+    border-color: color-mix(in srgb, var(--atlas-cobalt) 16%, transparent);
+    background: var(--atlas-cobalt-50);
+    color: var(--atlas-cobalt-700);
+    font-weight: 750;
+}
+
+.VPNavBar .VPNavBarMenuLink.active::after {
     display: none;
 }
 
-.VPNavBarSearch .DocSearch-Button {
-    height: 32px;
-    padding: 0 9px 0 11px;
-    border: 1px solid var(--ui-search-border);
+.VPNavBar .menu + .appearance::before,
+.VPNavBar .translations + .appearance::before {
+    margin-right: 12px;
+    margin-left: 12px;
+    height: 20px;
+    background-color: var(--atlas-line);
+}
+
+/* 暗色模式开关：还原为完整的胶囊 + 圆形滑块 */
+.VPNavBarAppearance {
+    margin-left: 2px;
+}
+
+:is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra) .VPSwitchAppearance {
+    width: 40px;
+    height: 22px;
+    border: 1px solid var(--atlas-line);
     border-radius: 999px;
-    background: var(--ui-search-bg);
-    transition: background-color 0.18s ease, border-color 0.18s ease;
+    background-color: var(--atlas-line);
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+:is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance:hover {
+    border-color: color-mix(in srgb, var(--atlas-cobalt) 45%, var(--atlas-line));
+    background-color: var(--atlas-cobalt-50);
+}
+
+:is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance
+    .check {
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--atlas-surface);
+    box-shadow: 0 1px 3px rgba(18, 19, 24, 0.18);
+}
+
+:is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance
+    .check
+    .icon {
+    width: 16px;
+    height: 16px;
+}
+
+:is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance
+    .check
+    .icon
+    [class^='vpi-'] {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    color: var(--atlas-ink-muted);
+}
+
+.dark :is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance
+    .check {
+    background-color: var(--atlas-cobalt);
+}
+
+.dark
+    :is(.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra)
+    .VPSwitchAppearance
+    .check
+    .icon
+    [class^='vpi-'] {
+    color: #ffffff;
 }
 
 @media (min-width: 960px) {
+    .VPNavBar .VPNavBarAppearance {
+        display: flex;
+        align-items: center;
+    }
+
+    .VPNavBarExtra {
+        display: none !important;
+    }
+}
+
+.VPNavBarSearch {
+    margin-left: 4px;
+}
+
+.VPNavBarSearch .DocSearch-Button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--atlas-line);
+    border-radius: 9px;
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Container {
+    align-items: center;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
     .VPNavBarSearch .DocSearch-Button {
-        min-width: 180px;
+        justify-content: flex-start;
+        width: auto;
+        min-width: 220px;
+        padding: 0 8px 0 12px;
     }
 }
 
 .VPNavBarSearch .DocSearch-Button:hover {
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 32%, transparent);
-    background: color-mix(in srgb, var(--vp-c-brand-2) 12%, transparent);
+    border-color: var(--atlas-line-strong);
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-float);
 }
 
 .VPNavBarSearch .DocSearch-Button .DocSearch-Search-Icon {
-    color: var(--vp-c-brand-2);
+    flex-shrink: 0;
+    margin-right: 0;
+    color: var(--atlas-ink-faint);
+}
+
+@media (min-width: 768px) {
+    .VPNavBarSearch .DocSearch-Button .DocSearch-Search-Icon {
+        margin-right: 8px;
+    }
+}
+
+.VPNavBarSearch .DocSearch-Button:hover .DocSearch-Search-Icon {
+    color: var(--atlas-cobalt);
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--atlas-ink-muted);
+    white-space: nowrap;
+}
+
+.VPNavBarSearch .DocSearch-Button:hover .DocSearch-Button-Placeholder {
+    color: var(--atlas-ink-soft);
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+    align-items: center;
+    gap: 3px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    font-family: var(--atlas-mono);
+    font-size: 9px;
+    color: var(--atlas-ink-faint);
+}
+
+@media (min-width: 768px) {
+    .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
+        display: flex;
+    }
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Key,
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Key + .DocSearch-Button-Key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0 5px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 5px;
+    background: var(--atlas-paper);
+    box-shadow: none;
+    color: var(--atlas-ink-muted);
+    font-family: var(--atlas-mono);
+    font-size: 10px;
+    line-height: 1;
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Key:first-child::after {
+    font-family: var(--atlas-mono);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--atlas-ink-muted);
 }
 
 @media (min-width: 960px) {
-    /* 首页没有左侧边栏，通过固定标题区宽度让搜索框与文档页对齐 */
+    /* 首页导航与 Hero 容器对齐 */
+    .VPNavBar.home .container {
+        max-width: 1152px;
+    }
+
     .VPNavBar.home .container > .title {
-        width: calc(var(--vp-sidebar-width) - 32px);
+        width: auto;
+    }
+
+    .VPNavBar.home .VPNavBarSearch {
+        padding-left: 24px;
+    }
+
+    /* 文档页搜索框左边缘对齐正文内容左边界 */
+    .VPNavBar.has-sidebar .VPNavBarSearch {
+        padding-left: 52px;
     }
 }
 
-@media (min-width: 1280px) {
-    .VPNavBar.has-sidebar .menu + .appearance::before {
+/* 768–959px：搜索框收成图标按钮，给导航项与主题开关留空间 */
+@media (min-width: 768px) and (max-width: 959px) {
+    .VPNavBarSearch .DocSearch-Button {
+        width: 34px;
+        min-width: 34px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder,
+    .VPNavBarSearch .DocSearch-Button .DocSearch-Button-Keys {
         display: none;
     }
 
-    .VPNavBar.has-sidebar .VPNavBarAppearance {
-        margin-left: 14px;
+    .VPNavBarSearch .DocSearch-Button .DocSearch-Search-Icon {
+        margin-right: 0;
     }
 }
 
-/* 左侧菜单 */
-.VPSidebar {
-    --sidebar-hover-bg: rgba(255, 255, 255, 0.68);
-    --sidebar-active-bg: rgba(20, 184, 166, 0.08);
-    --sidebar-active-line: color-mix(in srgb, var(--vp-c-brand-2) 60%, transparent);
-
-    background: var(--vp-c-bg) !important;
-    border-right: 1px solid rgba(20, 184, 166, 0.10);
+.VPNavBarHamburger {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 9px;
+    background: var(--atlas-surface);
+    color: var(--atlas-ink-soft);
 }
 
-.dark .VPSidebar {
-    --sidebar-hover-bg: rgba(45, 212, 191, 0.08);
-    --sidebar-active-bg: rgba(45, 212, 191, 0.10);
-    --sidebar-active-line: color-mix(in srgb, var(--vp-c-brand-2) 55%, transparent);
+.VPNavBarHamburger:hover {
+    border-color: var(--atlas-line-strong);
+    color: var(--atlas-ink);
+}
 
-    background: var(--vp-c-bg) !important;
-    border-right-color: var(--vp-c-divider);
+/* 移动端导航 */
+.VPNavScreen {
+    background: var(--atlas-paper) !important;
+}
+
+.VPNavScreenMenuLink,
+.VPNavScreenMenuGroup .button {
+    border-bottom: 1px solid var(--atlas-line-soft);
+    color: var(--atlas-ink-soft);
+    font-weight: 650;
+}
+
+.VPNavScreenMenuLink > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.VPNavScreenMenuLink svg {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.VPNavScreenAppearance {
+    border-radius: 10px;
+    background-color: var(--atlas-paper);
+}
+
+.VPNavScreenAppearance .text {
+    font-weight: 650;
+    color: var(--atlas-ink-muted);
+}
+
+/* ---------- 14. Local search modal ---------- */
+.VPLocalSearchBox[role='button'] .backdrop {
+    background: color-mix(in srgb, var(--atlas-canvas) 55%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.VPLocalSearchBox[role='button'] .shell {
+    margin: 76px auto;
+    padding: 14px;
+    gap: 12px;
+    width: min(100vw - 60px, 820px);
+    max-height: min(100vh - 140px, 820px);
+    border: 0;
+    border-radius: 16px;
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-float);
+}
+
+.VPLocalSearchBox[role='button'] .search-bar {
+    min-height: 46px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 10px;
+    background: var(--atlas-paper);
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.VPLocalSearchBox[role='button'] .search-bar:focus-within {
+    border-color: var(--atlas-cobalt);
+    background: var(--atlas-surface);
+    box-shadow: 0 0 0 3px var(--atlas-focus-halo);
+}
+
+.VPLocalSearchBox[role='button'] .search-icon {
+    margin: 0 8px 0 2px;
+    font-size: 16px;
+    color: var(--atlas-ink-faint);
+}
+
+.VPLocalSearchBox[role='button'] .search-input {
+    padding: 8px;
+    font-family: var(--atlas-sans);
+    font-size: 13px;
+    color: var(--atlas-ink);
+    outline: none;
+}
+
+.VPLocalSearchBox[role='button'] .search-input::placeholder {
+    color: var(--atlas-ink-faint);
+}
+
+.VPLocalSearchBox[role='button'] .search-actions {
+    align-items: center;
+    gap: 2px;
+}
+
+.VPLocalSearchBox[role='button'] .search-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 7px;
+    color: var(--atlas-ink-muted);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.VPLocalSearchBox[role='button'] .search-actions button:not([disabled]):hover,
+.VPLocalSearchBox[role='button'] .toggle-layout-button.detailed-list {
+    background: var(--atlas-hover);
+    color: var(--atlas-cobalt-700);
+}
+
+.VPLocalSearchBox[role='button'] .local-search-icon {
+    font-size: 15px;
+}
+
+.VPLocalSearchBox[role='button'] .results {
+    gap: 4px;
+}
+
+.VPLocalSearchBox[role='button'] .result {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+}
+
+.VPLocalSearchBox[role='button'] .result:hover {
+    background: var(--atlas-hover);
+}
+
+.VPLocalSearchBox[role='button'] .result.selected {
+    border-color: var(--vp-local-search-result-selected-border);
+    background: var(--vp-local-search-result-selected-bg);
+}
+
+.VPLocalSearchBox[role='button'] .result > div {
+    margin: 9px 12px;
+}
+
+.VPLocalSearchBox[role='button'] .title-icon,
+.VPLocalSearchBox[role='button'] .result.selected .titles,
+.VPLocalSearchBox[role='button'] .result.selected .title-icon {
+    color: var(--atlas-cobalt-700) !important;
+}
+
+.VPLocalSearchBox[role='button'] .title.main {
+    font-weight: 700;
+    color: var(--atlas-ink);
+}
+
+.VPLocalSearchBox[role='button'] .titles mark,
+.VPLocalSearchBox[role='button'] .excerpt mark {
+    color: var(--atlas-on-lime);
+}
+
+.VPLocalSearchBox[role='button'] .search-keyboard-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 4px 2px;
+    border-top: 1px solid var(--atlas-line-soft);
+    opacity: 1;
+    color: var(--atlas-ink-faint);
+    font-size: 10px;
+}
+
+.VPLocalSearchBox[role='button'] .search-keyboard-shortcuts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.VPLocalSearchBox[role='button'] .search-keyboard-shortcuts kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 5px;
+    background: var(--atlas-paper);
+    box-shadow: none;
+    color: var(--atlas-ink-muted);
+    font-family: var(--atlas-mono);
+    font-size: 9.5px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.VPLocalSearchBox[role='button'] .navigate-icon {
+    font-size: 11px;
+}
+
+@media (max-width: 767px) {
+    .VPLocalSearchBox[role='button'] .shell {
+        margin: 0;
+        width: 100vw;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+/* ---------- 5. Sidebar ---------- */
+@media (min-width: 960px) {
+    .VPSidebar {
+        top: var(--vp-nav-height) !important;
+        height: calc(100vh - var(--vp-nav-height)) !important;
+        padding-top: 18px !important;
+        background: transparent !important;
+        border-right: none;
+        box-shadow: none;
+    }
+}
+
+.VPSidebar .curtain {
+    display: none !important;
+}
+
+.VPSidebar {
+    --sidebar-hover-bg: var(--atlas-hover);
+    --sidebar-active-bg: var(--atlas-cobalt-50);
+    --sidebar-active-line: var(--atlas-cobalt);
+
+    border-right: none;
 }
 
 .VPSidebar .group {
@@ -761,7 +996,7 @@ body {
 
 .VPSidebar .group + .group {
     border-top: 0 !important;
-    padding-top: 4px !important;
+    padding-top: 6px !important;
 }
 
 .VPSidebarItem.level-0 {
@@ -778,9 +1013,8 @@ body {
     flex-shrink: 0;
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--vp-c-brand-2), var(--ui-accent-lime));
-    opacity: 0.85;
+    border-radius: 2px;
+    background: var(--atlas-cobalt);
 }
 
 .VPSidebarItem.level-0 > .item > .text {
@@ -788,23 +1022,25 @@ body {
     padding: 0 !important;
     border-radius: 0;
     background: transparent;
-    font-size: 11px !important;
+    font-family: var(--atlas-mono);
+    font-size: 10px !important;
     font-weight: 600 !important;
-    letter-spacing: 0.12em !important;
-    color: var(--vp-c-text-2) !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase;
+    color: var(--atlas-ink-faint) !important;
 }
 
 .VPSidebarItem .link {
     margin: 1px -10px;
     padding: 1px 10px;
-    border-radius: 10px;
+    border-radius: 8px;
     transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .VPSidebarItem .text {
     padding: 3px 0 !important;
     line-height: 23px !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
 }
 
 .VPSidebarItem .link:hover {
@@ -812,7 +1048,7 @@ body {
 }
 
 .VPSidebarItem .link:hover .text {
-    color: var(--vp-c-brand-1);
+    color: var(--atlas-ink);
 }
 
 .VPSidebarItem.is-active > .item > .link {
@@ -824,153 +1060,410 @@ body {
 .VPSidebarItem.is-active > .item > .link::before {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 3px;
+    bottom: 3px;
     left: 0;
     width: 2px;
-    border-radius: 0;
+    border-radius: 2px;
     background: var(--sidebar-active-line);
 }
 
 .VPSidebarItem.is-active > .item .text {
-    color: var(--vp-c-brand-1);
-    font-weight: 500;
+    color: var(--atlas-cobalt-700);
+    font-weight: 700;
 }
 
-/* 页面背景极光氛围 */
+.VPSidebarItem .caret {
+    color: var(--atlas-ink-faint);
+}
+
+/* 侧边栏菜单标签（如「测试」） */
+.VPSidebarItem .sidebar-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 6px;
+    font-family: var(--atlas-mono);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--atlas-warning);
+    background-color: var(--atlas-warning-bg);
+    vertical-align: 1px;
+}
+
+/* ---------- 6. Layout / content ---------- */
+@media (min-width: 960px) {
+    .VPDoc .content {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    .VPDoc.has-aside .content-container {
+        max-width: 1000px !important;
+    }
+}
+
+.VPLocalNav {
+    background: color-mix(in srgb, var(--atlas-paper) 90%, transparent) !important;
+    border-bottom: 1px solid var(--atlas-line);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.VPLocalNav .menu-link {
+    color: var(--atlas-ink-soft);
+    font-size: 12px;
+    font-weight: 650;
+}
+
 .VPContent:not(.is-home) {
-    background-color: var(--vp-c-bg);
-    background-image:
-        radial-gradient(680px 360px at 12% -100px, rgba(45, 212, 191, 0.15), transparent 68%),
-        radial-gradient(560px 320px at 88% -120px, rgba(251, 146, 60, 0.09), transparent 70%),
-        radial-gradient(420px 280px at 52% -160px, rgba(163, 230, 53, 0.09), transparent 72%);
-    background-repeat: no-repeat;
+    background: transparent;
 }
 
-.dark .VPContent:not(.is-home) {
-    background-image:
-        radial-gradient(680px 360px at 12% -100px, rgba(45, 212, 191, 0.13), transparent 68%),
-        radial-gradient(560px 320px at 88% -120px, rgba(45, 212, 191, 0.07), transparent 70%),
-        radial-gradient(420px 280px at 52% -160px, rgba(163, 230, 53, 0.05), transparent 72%);
+.VPFooter {
+    border-top: 1px solid var(--atlas-line);
+    background: transparent;
 }
 
-/* 正文排版 */
+.VPFooter .message,
+.VPFooter .copyright {
+    color: var(--atlas-ink-faint);
+    font-family: var(--atlas-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- 7. Doc typography ---------- */
 .vp-doc {
     font-size: 15.5px;
-    line-height: 1.78;
+    line-height: 1.8;
+    color: var(--atlas-ink-soft);
 }
 
 .vp-doc p,
 .vp-doc li {
-    line-height: 1.78;
+    line-height: 1.8;
+}
+
+.vp-doc p {
+    margin: 14px 0;
+}
+
+/* 标题下的首段作为导语，与正文区分 */
+.vp-doc h1 + p {
+    margin-top: 20px;
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--atlas-ink-muted);
+}
+
+.vp-doc strong,
+.vp-doc b {
+    font-weight: 750;
+    color: var(--atlas-ink);
+}
+
+.vp-doc em {
+    color: var(--atlas-ink-soft);
+}
+
+.vp-doc mark {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--atlas-lime) 58%, transparent);
+    color: var(--atlas-on-lime);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+    scroll-margin-top: calc(var(--vp-nav-height) + 24px);
 }
 
 .vp-doc h1 {
     position: relative;
-    isolation: isolate;
     width: fit-content;
-    padding-bottom: 10px;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
     font-size: 42px;
     font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: -0.03em;
-    color: var(--vp-c-text-1);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    color: var(--atlas-ink);
 }
-
 
 .vp-doc h1::after {
     content: '';
     display: block;
-    width: 88px;
+    width: 56px;
     height: 4px;
-    margin-top: 14px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--vp-c-brand-2), var(--ui-accent-lime));
+    margin-top: 16px;
+    border-radius: 2px;
+    background: var(--atlas-cobalt);
 }
 
 .vp-doc h2 {
-    margin-top: 52px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--vp-c-divider);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    position: relative;
+    margin: 64px 0 18px;
+    padding: 0 0 14px 16px;
+    border-top: 0;
+    border-bottom: 1px solid var(--atlas-line);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    color: var(--atlas-ink);
+}
+
+/* 章节级标题：左侧群青标记条 + 底部分隔线 */
+.vp-doc h2::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 5px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--atlas-cobalt);
 }
 
 .vp-doc h2::after {
-    content: '';
-    display: block;
-    width: 52px;
-    height: 3px;
-    margin-top: 12px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--vp-c-brand-2), var(--ui-accent-lime));
+    display: none;
 }
 
+.vp-doc h1 + h2 {
+    margin-top: 40px;
+}
+
+/* 小节标题：比 h2 更轻，左侧细强调线 */
 .vp-doc h3 {
-    margin-top: 32px;
+    margin: 36px 0 12px;
     padding-left: 12px;
-    border-left: 3px solid transparent;
-    border-image: linear-gradient(180deg, var(--vp-c-brand-2), var(--ui-accent-lime)) 1;
+    border-left: 2px solid color-mix(in srgb, var(--atlas-cobalt) 58%, transparent);
     font-size: 18px;
-    line-height: 1.4;
+    line-height: 1.45;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    color: var(--atlas-ink);
+}
+
+/* 四级标题：等宽小标签样式，明确表达类型切换 */
+.vp-doc h4 {
+    margin: 28px 0 10px;
+    font-family: var(--atlas-mono);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--atlas-cobalt-700);
+}
+
+.vp-doc h5 {
+    margin: 22px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--atlas-ink-soft);
+}
+
+.vp-doc h6 {
+    margin: 20px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--atlas-ink-muted);
 }
 
 .vp-doc a:not(.header-anchor) {
-    padding-bottom: 1px;
-    font-weight: 500;
-    text-decoration: none;
-    background-image: linear-gradient(90deg, var(--vp-c-brand-2), var(--ui-accent-lime));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 2px;
-    transition: color 0.18s ease, background-size 0.22s ease;
+    padding-bottom: 0;
+    font-weight: 600;
+    color: var(--atlas-cobalt-700);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--atlas-cobalt) 36%, transparent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    background: none;
+    transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 
 .vp-doc a:not(.header-anchor):hover {
-    color: var(--vp-c-brand-1);
-    background-size: 100% 2px;
+    color: var(--atlas-cobalt);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    background: none;
 }
 
-/* 引用块 */
+.vp-doc .header-anchor {
+    color: var(--atlas-ink-faint);
+}
+
+.vp-doc hr {
+    height: 1px;
+    margin: 40px 0;
+    border: 0;
+    background: var(--atlas-line);
+}
+
+/* 列表：外层群青方点，内层浅色点；有序列表用等宽序号 */
+.vp-doc ul,
+.vp-doc ol {
+    margin: 14px 0;
+    padding-left: 22px;
+}
+
+.vp-doc ul {
+    list-style: none;
+}
+
+.vp-doc ul > li {
+    position: relative;
+}
+
+.vp-doc ul > li::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 1.5px;
+    background: var(--atlas-cobalt);
+    opacity: 0.75;
+}
+
+.vp-doc ul ul {
+    padding-left: 20px;
+}
+
+.vp-doc ul ul > li::before {
+    top: 0.78em;
+    width: 4px;
+    height: 4px;
+    background: var(--atlas-ink-faint);
+    opacity: 0.8;
+}
+
+.vp-doc ol {
+    list-style: decimal;
+}
+
+.vp-doc ol > li::marker {
+    color: var(--atlas-cobalt-700);
+    font-family: var(--atlas-mono);
+    font-size: 0.88em;
+    font-weight: 600;
+}
+
+.vp-doc li + li {
+    margin-top: 6px;
+}
+
+.vp-doc li > ul,
+.vp-doc li > ol {
+    margin: 8px 0 0;
+}
+
+.vp-doc li > p {
+    margin: 6px 0;
+}
+
+/* 引用：不铺底色，避免和提示块混淆 */
 .vp-doc blockquote {
-    margin: 20px 0;
-    padding: 12px 18px;
-    border-left: 4px solid var(--vp-c-brand-3);
-    border-radius: 6px 12px 12px 6px;
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-2);
+    margin: 24px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--atlas-cobalt);
+    border-radius: 0;
+    background: transparent;
+    color: var(--atlas-ink-muted);
 }
 
-.vp-doc blockquote p {
+.vp-doc blockquote > p {
     margin: 0;
+    font-size: 15.5px;
+    line-height: 1.8;
 }
 
-/* 表格 */
+.vp-doc blockquote > p + p {
+    margin-top: 8px;
+}
+
+.vp-doc kbd {
+    padding: 2px 6px;
+    border: 1px solid var(--atlas-line);
+    border-radius: 5px;
+    background: var(--atlas-paper);
+    color: var(--atlas-ink-soft);
+    font-family: var(--atlas-mono);
+    font-size: 0.82em;
+}
+
+.vp-doc img,
+.vp-doc video {
+    border-radius: 12px;
+}
+
+.vp-doc img {
+    box-shadow: var(--atlas-shadow-panel);
+}
+
+/* ---------- 8. Tables ---------- */
 .vp-doc table {
     display: table;
     width: 100%;
-    margin: 20px 0;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 14px;
+    margin: 24px 0;
+    border: 0;
+    border-radius: 12px;
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
-    background: var(--vp-c-bg);
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
+}
+
+.vp-doc tr {
+    background: transparent;
+    border-top: 0;
+}
+
+.vp-doc tr:nth-child(2n) {
+    background: transparent;
 }
 
 .vp-doc th,
 .vp-doc td {
     padding: 11px 16px;
     border: none;
-    border-bottom: 1px solid var(--vp-c-divider);
+    border-bottom: 1px solid var(--atlas-line-soft);
+    text-align: left;
 }
 
 .vp-doc th {
-    background: linear-gradient(180deg, rgba(20, 184, 166, 0.075), rgba(20, 184, 166, 0.02));
-    color: var(--vp-c-brand-1);
-    font-weight: 700;
+    background: var(--atlas-paper);
+    border-bottom-color: var(--atlas-line);
+    color: var(--atlas-ink-muted);
+    font-family: var(--atlas-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     white-space: nowrap;
+}
+
+.vp-doc td {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--atlas-ink-soft);
+}
+
+.vp-doc td:first-child {
+    color: var(--atlas-ink);
+    font-weight: 600;
 }
 
 .vp-doc tr:last-child td {
@@ -981,8 +1474,12 @@ body {
     transition: background-color 0.15s ease;
 }
 
+.vp-doc tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--atlas-paper) 42%, transparent);
+}
+
 .vp-doc tbody tr:hover {
-    background: var(--ui-hover-bg);
+    background: var(--atlas-hover);
 }
 
 @media (max-width: 767px) {
@@ -992,60 +1489,249 @@ body {
     }
 }
 
-/* 行内代码与代码块 */
+/* ---------- 9. Code ---------- */
+/* 行内代码：浅群青底，和带下划线的链接明显区分 */
 .vp-doc :not(pre) > code {
     padding: 2px 6px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 6px;
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-brand-1);
-    font-size: 0.86em;
+    border: 0;
+    border-radius: 5px;
+    background: var(--atlas-cobalt-50);
+    color: var(--atlas-cobalt-700);
+    font-family: var(--atlas-mono);
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.vp-doc a > code {
+    color: var(--atlas-cobalt-700);
+}
+
+.vp-doc h1 > code,
+.vp-doc h2 > code,
+.vp-doc h3 > code,
+.vp-doc h4 > code,
+.vp-doc h5 > code,
+.vp-doc h6 > code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.9em;
 }
 
 .vp-doc div[class*='language-'] {
-    margin: 20px 0;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 14px;
+    margin: 22px 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--atlas-code-bg);
+    box-shadow: var(--atlas-shadow-panel);
 }
 
-/* 自定义提示块 */
-.vp-doc .custom-block {
-    margin: 20px 0;
-    padding: 14px 18px;
-    border: 1px solid transparent;
-    border-left-width: 3px;
-    border-radius: 6px 12px 12px 6px;
+.vp-doc div[class*='language-'] pre {
+    background: transparent;
 }
 
-.vp-doc .custom-block.info {
-    border-left-color: var(--vp-c-brand-3);
+.vp-doc div[class*='language-'] code {
+    color: var(--atlas-ink-soft);
+    font-size: 12.8px;
+    line-height: 1.7;
 }
 
-.vp-doc .custom-block.tip {
-    border-left-color: var(--vp-c-brand-2);
+.vp-doc [class*='language-'] > span.lang {
+    top: 10px;
+    right: 12px;
+    color: var(--atlas-ink-faint);
+    font-family: var(--atlas-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
-.vp-doc .custom-block.warning {
-    border-left-color: var(--vp-c-yellow-3);
+.vp-doc .line-numbers-wrapper {
+    border-right: 1px solid var(--atlas-line);
+    color: var(--atlas-ink-faint);
+    font-size: 12px;
 }
 
-.vp-doc .custom-block.danger {
-    border-left-color: var(--vp-c-red-3);
+.vp-doc .copy-code-button,
+.vp-doc button.copy {
+    border: 1px solid var(--atlas-line) !important;
+    border-radius: 7px !important;
+    background-color: var(--atlas-surface) !important;
+    color: var(--atlas-ink-muted) !important;
 }
 
-.vp-doc .custom-block-title {
+.vp-doc .copy-code-button:hover,
+.vp-doc button.copy:hover {
+    border-color: var(--atlas-line-strong) !important;
+    color: var(--atlas-ink) !important;
+}
+
+/* 代码分组 tab：Atlas 分段小标签 */
+.vp-doc .vp-code-group {
+    margin: 22px 0;
+}
+
+.vp-doc .vp-code-group .tabs {
+    margin: 0;
+    padding: 4px 8px;
+    gap: 2px;
+    border-radius: 12px 12px 0 0;
+    background: color-mix(in srgb, var(--atlas-code-bg) 72%, var(--atlas-surface));
+    box-shadow: inset 0 -1px var(--atlas-line);
+}
+
+.vp-doc .vp-code-group .tabs label {
+    margin: 0 2px;
+    padding: 0 12px;
+    border-bottom: 0;
+    border-radius: 6px;
+    line-height: 32px;
+    color: var(--atlas-ink-muted);
+    font-family: var(--atlas-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.vp-doc .vp-code-group .tabs label::after {
+    display: none;
+}
+
+.vp-doc .vp-code-group .tabs label:hover {
+    color: var(--atlas-ink);
+}
+
+.vp-doc .vp-code-group input:checked + label {
+    background: var(--atlas-cobalt-50);
+    color: var(--atlas-cobalt-700);
     font-weight: 700;
 }
 
-/* Mermaid 图表 */
+.vp-doc .vp-code-group div[class*='language-'] {
+    margin-top: 0 !important;
+    border-radius: 0 0 12px 12px !important;
+}
+
+/* ---------- 10. Custom blocks ---------- */
+.vp-doc .custom-block {
+    --cb-accent: var(--atlas-cobalt-700);
+    --cb-bg: var(--atlas-paper);
+
+    margin: 22px 0;
+    padding: 15px 18px;
+    border: 0;
+    border-left: 3px solid var(--cb-accent);
+    border-radius: 0 12px 12px 0;
+    background: var(--cb-bg);
+    font-size: 13.5px;
+    color: var(--atlas-ink-soft);
+}
+
+.vp-doc .custom-block.info {
+    --cb-accent: var(--atlas-sky);
+    --cb-bg: color-mix(in srgb, var(--atlas-sky-50) 72%, var(--atlas-surface));
+}
+
+.vp-doc .custom-block.tip {
+    --cb-accent: var(--atlas-cobalt-700);
+    --cb-bg: color-mix(in srgb, var(--atlas-cobalt-50) 76%, var(--atlas-surface));
+}
+
+.vp-doc .custom-block.warning {
+    --cb-accent: var(--atlas-amber);
+    --cb-bg: var(--atlas-warning-bg);
+}
+
+.vp-doc .custom-block.danger {
+    --cb-accent: var(--atlas-danger);
+    --cb-bg: var(--atlas-danger-bg);
+}
+
+.vp-doc .custom-block.details {
+    --cb-accent: var(--atlas-ink-faint);
+    --cb-bg: var(--atlas-paper);
+}
+
+.vp-doc .custom-block p {
+    margin: 8px 0;
+    line-height: 1.75;
+}
+
+.vp-doc .custom-block-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    color: var(--atlas-ink);
+}
+
+.vp-doc .custom-block-title::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--cb-accent);
+}
+
+.vp-doc .custom-block a {
+    color: var(--atlas-cobalt-700);
+    font-weight: 600;
+}
+
+.vp-doc .custom-block.details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--atlas-ink);
+}
+
+/* 文档中的重点提示块（如「最省心的用法」） */
+.manual-highlight {
+    margin: 22px 0 28px;
+    padding: 18px 22px;
+    border: 0;
+    border-left: 4px solid var(--atlas-lime);
+    border-radius: 0 14px 14px 0;
+    background:
+        radial-gradient(420px 170px at 0% 0%, color-mix(in srgb, var(--atlas-lime) 22%, transparent), transparent 72%),
+        var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
+}
+
+.dark .manual-highlight {
+    background:
+        radial-gradient(420px 170px at 0% 0%, color-mix(in srgb, var(--atlas-lime) 11%, transparent), transparent 72%),
+        var(--atlas-surface);
+}
+
+.manual-highlight p {
+    margin: 0;
+    color: var(--atlas-ink-soft);
+}
+
+.manual-highlight p + p {
+    margin-top: 8px;
+}
+
+.manual-highlight strong {
+    color: var(--atlas-cobalt-700);
+    font-size: 1.02em;
+}
+
+/* ---------- 11. Mermaid ---------- */
 .vp-doc .mermaid {
     display: flex;
     justify-content: center;
     margin: 24px 0;
     padding: 22px;
-    border: 1px solid var(--vp-c-divider);
+    border: 0;
     border-radius: 14px;
-    background: var(--ui-card-bg);
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
     overflow-x: auto;
 }
 
@@ -1061,8 +1747,8 @@ body {
 .dark .vp-doc .mermaid svg .node path,
 .dark .vp-doc .mermaid svg .node circle,
 .dark .vp-doc .mermaid svg .node ellipse {
-    fill: #10201d !important;
-    stroke: #2dd4bf !important;
+    fill: #1c2029 !important;
+    stroke: #8699ff !important;
 }
 
 .dark .vp-doc .mermaid svg .node .nodeLabel,
@@ -1070,97 +1756,100 @@ body {
 .dark .vp-doc .mermaid svg .node text,
 .dark .vp-doc .mermaid svg .node span,
 .dark .vp-doc .mermaid svg .node p {
-    color: #d1fae5 !important;
+    color: #dfe3ee !important;
 }
 
 .dark .vp-doc .mermaid svg .edgePath path,
 .dark .vp-doc .mermaid svg .flowchart-link {
-    stroke: #5eead4 !important;
+    stroke: #8699ff !important;
 }
 
 .dark .vp-doc .mermaid svg marker path {
-    fill: #5eead4 !important;
-    stroke: #5eead4 !important;
+    fill: #8699ff !important;
+    stroke: #8699ff !important;
 }
 
 .dark .vp-doc .mermaid svg .edgeLabel,
 .dark .vp-doc .mermaid svg .edgeLabel span,
 .dark .vp-doc .mermaid svg .edgeLabel p {
     background-color: transparent !important;
-    color: #cbd5e1 !important;
+    color: #b5bdcd !important;
 }
 
-/* 绿色重点提示块 */
-.manual-highlight {
-    padding: 18px 22px;
-    border: 1px solid rgba(16, 185, 129, 0.16);
-    border-left: 4px solid var(--vp-c-brand-2);
-    border-radius: 6px 16px 16px 6px;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(163, 230, 53, 0.05) 55%, rgba(251, 146, 60, 0.03));
-}
-
-.manual-highlight strong {
-    color: var(--vp-c-brand-1);
-    font-size: 1.05em;
-}
-
-/* 右侧目录 */
+/* ---------- 12. Outline / pager ---------- */
 .VPDocAsideOutline .outline-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--vp-c-brand-2);
+    font-family: var(--atlas-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--atlas-ink-faint);
+}
+
+.VPDocAsideOutline .outline-marker {
+    background-color: var(--atlas-cobalt);
 }
 
 .VPDocAsideOutline .outline-link {
-    transition: color 0.18s ease, transform 0.18s ease;
+    color: var(--atlas-ink-muted);
+    font-size: 12px;
+    transition: color 0.18s ease;
 }
 
 .VPDocAsideOutline .outline-link:hover,
 .VPDocAsideOutline .outline-link.active {
-    color: var(--vp-c-brand-1);
+    color: var(--atlas-cobalt-700);
 }
 
-/* 上一篇 / 下一篇 */
 .VPDocFooter .pager-link {
     padding: 16px 18px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 14px;
-    background: var(--ui-card-bg);
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    border: 0;
+    border-radius: var(--atlas-radius-panel);
+    background: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .VPDocFooter .pager-link:hover {
-    border-color: var(--vp-c-brand-2);
     transform: translateY(-2px);
+    box-shadow: var(--atlas-shadow-float);
 }
 
-@media (max-width: 767px) {
-    .vp-doc h1 {
-        font-size: 30px;
-    }
-
+.VPDocFooter .pager-link .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--atlas-ink);
 }
 
-/* 首页视觉 */
+.VPDocFooter .pager-link .desc {
+    color: var(--atlas-ink-faint);
+}
+
+/* ---------- 13. Home ---------- */
 .VPHome {
     background-image:
-        radial-gradient(700px 420px at 12% 8%, rgba(20, 184, 166, 0.10), transparent 68%),
-        radial-gradient(620px 380px at 88% 14%, rgba(251, 146, 60, 0.08), transparent 70%),
-        radial-gradient(520px 320px at 55% 0%, rgba(163, 230, 53, 0.07), transparent 72%);
+        radial-gradient(680px 400px at 10% 6%, color-mix(in srgb, var(--atlas-teal) 8%, transparent), transparent 68%),
+        radial-gradient(620px 380px at 90% 12%, color-mix(in srgb, var(--atlas-cobalt) 11%, transparent), transparent 70%);
     background-repeat: no-repeat;
     overflow-x: clip;
 }
 
-.dark .VPHome {
-    background-image:
-        radial-gradient(700px 420px at 12% 8%, rgba(45, 212, 191, 0.10), transparent 68%),
-        radial-gradient(620px 380px at 88% 14%, rgba(251, 146, 60, 0.06), transparent 70%),
-        radial-gradient(520px 320px at 55% 0%, rgba(163, 230, 53, 0.05), transparent 72%);
-}
-
 .VPHome .VPHero .image-bg {
     display: none;
+}
+
+.VPHome .VPHero .name {
+    letter-spacing: -0.045em;
+}
+
+.VPHome .VPHero .text {
+    letter-spacing: -0.04em;
+    color: var(--atlas-ink);
+}
+
+.VPHome .VPHero .tagline {
+    color: var(--atlas-ink-muted);
+    font-size: 15px;
 }
 
 @media (min-width: 960px) {
@@ -1169,81 +1858,63 @@ body {
     }
 }
 
-/* 首页 CTA 按钮特效 */
+/* 首页 CTA 按钮 */
 .VPHome .VPHero .actions .VPButton {
     position: relative;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: var(--atlas-radius-ctl);
     transition:
         transform 0.22s ease,
         box-shadow 0.22s ease,
         border-color 0.22s ease,
-        background-position 0.45s ease,
+        background-color 0.22s ease,
         color 0.22s ease;
 }
 
 .VPHome .VPHero .actions .VPButton.medium {
     height: 40px;
-    padding: 0 22px;
+    padding: 0 18px;
     line-height: 40px;
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
 }
 
 .VPHome .VPHero .actions .VPButton.brand {
-    border-color: transparent;
+    border-color: var(--atlas-brand-solid);
     color: #fff;
-    background-color: transparent;
-    background-image: linear-gradient(120deg, #0d9488 0%, #14b8a6 38%, #65a30d 78%, #14b8a6 100%);
-    background-size: 220% 100%;
-    background-position: 0% 50%;
+    background-color: var(--atlas-brand-solid);
+    box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--atlas-brand-solid) 80%, transparent);
 }
 
 .VPHome .VPHero .actions .VPButton.brand:hover {
-    border-color: transparent;
+    border-color: var(--atlas-brand-hover);
     color: #fff;
-    background-color: transparent;
-    background-position: 100% 50%;
+    background-color: var(--atlas-brand-hover);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(20, 184, 166, 0.28);
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--atlas-brand-solid) 80%, transparent);
 }
 
 .VPHome .VPHero .actions .VPButton.brand:active {
-    border-color: transparent;
-    color: #fff;
-    background-color: transparent;
     transform: translateY(0) scale(0.98);
 }
 
 .VPHome .VPHero .actions .VPButton.brand::after {
-    content: '';
-    position: absolute;
-    top: -20%;
-    left: -80%;
-    width: 48%;
-    height: 140%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-    transform: skewX(-24deg);
-    transition: left 0.55s ease;
-    pointer-events: none;
-}
-
-.VPHome .VPHero .actions .VPButton.brand:hover::after {
-    left: 135%;
+    display: none;
 }
 
 .VPHome .VPHero .actions .VPButton.alt {
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 26%, transparent);
-    color: var(--vp-c-brand-1);
-    background-color: color-mix(in srgb, var(--vp-c-bg-elv) 86%, transparent);
-    backdrop-filter: blur(8px);
+    border-color: var(--atlas-line);
+    color: var(--atlas-ink-soft);
+    background-color: var(--atlas-surface);
+    box-shadow: var(--atlas-shadow-panel);
 }
 
 .VPHome .VPHero .actions .VPButton.alt:hover {
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 48%, transparent);
-    color: var(--vp-c-brand-1);
-    background-color: var(--vp-c-bg-elv);
+    border-color: var(--atlas-line-strong);
+    color: var(--atlas-ink);
+    background-color: var(--atlas-surface);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--atlas-shadow-float);
 }
 
 .VPHome .VPHero .actions .VPButton.alt:active {
@@ -1251,17 +1922,13 @@ body {
 }
 
 .VPHome .VPHero .actions .VPButton:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--vp-c-brand-2) 35%, transparent);
+    outline: 3px solid var(--atlas-focus-halo);
     outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .VPHome .VPHero .actions .VPButton {
         transition: none;
-    }
-
-    .VPHome .VPHero .actions .VPButton.brand::after {
-        display: none;
     }
 }
 
@@ -1325,4 +1992,14 @@ body {
 
 .VPHome .VPHero .actions .VPButton.alt:hover::before {
     transform: scale(1.08);
+}
+
+@media (max-width: 767px) {
+    .vp-doc h1 {
+        font-size: 30px;
+    }
+
+    .vp-doc h2 {
+        font-size: 21px;
+    }
 }

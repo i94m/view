@@ -1,5 +1,9 @@
 # RT Workspace 使用手册
 
+::: warning 仓库说明
+该工作区对应的代码仓库为 **tke view code**，代码可直接提交或合并到 **Dev / Dev2 / RC** 环境。
+:::
+
 <div class="manual-highlight">
   <p><strong>最省心的用法：全程只需 @ View Manager</strong></p>
   <p>不用找人、不用拆任务、不用写模板——一句话交给 View Manager，后续全自动推进，你只需在 3 个人工节点确认。</p>

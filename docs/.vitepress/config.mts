@@ -68,6 +68,14 @@ export default withMermaid(defineConfig({
         link: '/guide/opencode',
         activeMatch: '/guide/',
       },
+      {
+        // 外链到站点根目录的 /console/：VitePress 会给以 / 开头的内部链接自动加 base（/docs/），
+        // 这里用相对路径回到站点根目录，避免被拼成 /docs/console/
+        text: 'Multica 数据看板',
+        link: '../../console/',
+        target: '_blank',
+        rel: 'noopener',
+      },
     ],
 
     sidebar: {
